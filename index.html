@@ -96,6 +96,69 @@ main{padding-bottom:300px}
 .focus header{padding-block:6px}
 html.focus{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
 #extraTools{flex-wrap:wrap}#extraTools button{flex:1 1 42%;font-size:.9rem}dialog{max-width:min(92vw,520px);max-height:82vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--main);border-radius:18px;padding:18px}dialog::backdrop{background:#000b}dialog label{display:block;margin:12px 0;color:var(--mute)}dialog input,dialog textarea{display:block;width:100%;margin-top:6px;background:var(--bg);color:var(--ink);border:1px solid #456;border-radius:9px;padding:10px;font:inherit}.entry{background:var(--bg);border-radius:12px;padding:12px;margin:8px 0;text-align:right}.entry button{background:var(--main);color:var(--on);border-radius:8px;padding:6px 10px;margin:4px} .entry small{display:block;line-height:1.7}#done #ok{display:block;width:100%;background:var(--gold);color:#000;font-weight:700;font-size:1.2rem;padding:14px;margin-top:8px}#done{cursor:pointer}
+
+/* Tasbih redesign v2.2 — compact three distinct counters */
+#tap{overflow:visible;isolation:isolate;transition:transform .12s ease,filter .2s ease}
+#tap.beads{
+  width:130px;height:130px;border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,#102b28 0 47%,#0a211f 75%,#071715 100%)!important;
+  border:1px solid #b99b55;
+  box-shadow:0 3px 12px #0005,inset 0 2px 7px #ffffff18;
+  padding:0;color:#f5e6bd
+}
+.beads i{
+  width:12px;height:12px;margin:-6px;border-radius:42% 58% 48% 52%;
+  background:radial-gradient(circle at 30% 24%,#8b9290 0 5%,#343b3b 24%,#101718 63%,#05090a 100%);
+  border:1px solid #9ca5a0;opacity:1;
+  box-shadow:inset -1px -2px 3px #000b,inset 1px 1px 2px #ffffff55,0 1px 2px #0009;
+  transform:rotate(18deg)
+}
+.beads i.on{
+  background:radial-gradient(circle at 32% 25%,#fff7c7 0 8%,#ffe17a 25%,#d89a20 68%,#80500a 100%);
+  border-color:#fff0ae;box-shadow:0 0 5px 2px #ffd45a,0 0 13px #ffc43d,inset 0 1px 2px #fff
+}
+.beads #num{font-size:1.75rem;color:#f5d98b;text-shadow:0 1px 5px #000}
+.beads #of{color:#d5c49a;font-size:.72rem}
+#tap.ring{
+  width:130px;height:130px;border-radius:50%;
+  background:radial-gradient(circle,#1c3c35 0 52%,#c7a45a 53% 57%,#273b32 58% 63%,#b18a3d 64% 68%,#10251f 69%)!important;
+  border:2px solid #c8a65b;box-shadow:0 3px 12px #0006,inset 0 0 8px #fff2;
+  padding:0;color:#f8e7b5
+}
+#tap.ring::before{
+  content:"";position:absolute;inset:13px;border-radius:50%;
+  background:linear-gradient(145deg,#233e35,#10231f);
+  border:1px solid #e4c77d;box-shadow:inset 0 2px 8px #0009,0 1px 3px #fff2
+}
+#tap.ring>span{position:relative;z-index:1}
+.ring #num{font-size:1.75rem;color:#f5d98b;text-shadow:0 1px 4px #000}
+.ring #of{font-size:.7rem;color:#d7c79e}
+#tap.digital{
+  width:112px;height:130px;border-radius:18px;
+  padding:13px 10px 0;box-sizing:border-box;
+  background:linear-gradient(145deg,#4b6259,#172d29 48%,#0c1c19)!important;
+  border:2px solid #b5a06b;color:#f8e9bd;
+  box-shadow:inset 0 2px 5px #ffffff38,inset 0 -5px 10px #0008,0 4px 10px #0007
+}
+#tap.digital::before{
+  content:"";position:absolute;left:12px;right:12px;top:13px;height:42px;
+  border-radius:7px;background:linear-gradient(150deg,#d7e4b5,#9caf7b);
+  border:2px solid #34463a;box-shadow:inset 0 2px 5px #40503966
+}
+.digital #num{
+  position:relative;z-index:1;margin-top:0!important;
+  background:none;color:#172619;border-radius:5px;
+  font:700 1.55rem/1.45 monospace;padding:0;text-shadow:0 1px #fff8
+}
+.digital #of{position:relative;z-index:1;color:#e5dfc8;font-size:.66rem}
+#tap.digital::after{
+  content:"";position:absolute;bottom:10px;left:50%;width:34px;height:34px;margin-left:-17px;
+  border-radius:50%;border:2px solid #d2bd83;
+  background:radial-gradient(circle at 32% 25%,#fff6d1 0 5%,#d8b75e 35%,#82632b 78%,#3d321c 100%);
+  box-shadow:0 2px 4px #0009,inset 0 1px 3px #fff9
+}
+#tap.digital i{display:none!important}
+
 </style>
 </head>
 <body>
@@ -108,7 +171,7 @@ html.focus{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
 <div class="tools"><progress id="p" value="0" aria-label="التقدم"></progress>
 <button id="minus" aria-label="تصغير الخط">أ−</button><button id="plus" aria-label="تكبير الخط">أ+</button><button id="reset">إعادة</button></div>
 <div id="targets" hidden><button data-t="33">33</button><button data-t="100">100</button><button data-t="1000">1000</button><input id="custom" type="number" min="1" inputmode="numeric" placeholder="عدد آخر" aria-label="هدف مخصص"></div>
-<small class="credit">أمين إدريس · نسألكم الدعاء 🤲 · الإصدار 2.1</small>
+<small class="credit">أمين إدريس · نسألكم الدعاء 🤲 · الإصدار 2.2</small>
 </header>
 <div class="tools" id="extraTools"><button id="myBtn">＋ أذكاري</button><button id="libraryBtn">📚 مكتبة الأذكار</button><button id="historyBtn">📅 السجل</button><button id="backupBtn">💾 نسخة احتياطية</button></div>
 <main id="list"></main>
@@ -169,7 +232,7 @@ c.onclick=()=>{sel=i;upd()};
 return c}));
 upd();
 }
-const styles={digital:"سبحة ديجيتال",beads:"حبّات السبحة",ring:"حلقة التقدم"};
+const styles={digital:"السبحة الإلكترونية",beads:"السبحة العادية",ring:"الخاتم الإلكتروني"};
 let sel=0,hist=[],ac;
 for(let k=0;k<33;k++){const d=document.createElement("i"),a=k/33*2*Math.PI;d.style.left=65+58*Math.sin(a)+"px";d.style.top=65-58*Math.cos(a)+"px";$("tap").append(d)}
 const goal=()=>s.t||33;
@@ -186,8 +249,8 @@ $("tap").className=st;$("style").textContent=styles[st];
 $("num").textContent=v;$("of").textContent=free?"هدف "+max+" · "+Math.floor(v/max):"من "+max;
 $("num").parentNode.style.setProperty("--a",part/max*360+"deg");
 $("num").style.marginTop=st==="digital"?"0":"30px";
-const lit=v&&v%33===0?33:v%33;
-$("tap").querySelectorAll("i").forEach((d,k)=>{d.style.display=st==="beads"?"":"none";d.classList.toggle("on",k<lit)});
+const lit=v?((v-1)%33):-1;
+$("tap").querySelectorAll("i").forEach((d,k)=>{d.style.display=st==="beads"?"":"none";d.classList.toggle("on",k===lit)});
 $("snd").value=s.mute?"off":SND[s.k]?s.k:"wood";
 document.querySelectorAll("#targets button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.t===goal()));
 }
