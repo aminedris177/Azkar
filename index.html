@@ -99,10 +99,10 @@ html.focus{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
 
 /* v2.4 — hand-built tasbih shapes; all modes stay in the compact floating position */
 #tap{
-  position:fixed!important;left:16px!important;right:auto!important;
-  bottom:calc(112px + env(safe-area-inset-bottom,0px))!important;
+  position:fixed!important;left:16px;right:auto;
+  bottom:calc(112px + env(safe-area-inset-bottom,0px));
   margin:0!important;z-index:16;overflow:visible!important;
-  display:block;isolation:isolate;touch-action:manipulation;
+  display:block;isolation:isolate;touch-action:none;
   filter:drop-shadow(0 7px 8px #0009);
 }
 #tap #num,#tap #of{position:absolute;left:0;right:0;text-align:center;z-index:3;pointer-events:none}
@@ -112,13 +112,13 @@ html.focus{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
   border:2px solid #c5a252;
   box-shadow:inset 0 0 0 3px #182e2a,inset 0 0 0 5px #d0b46d,0 3px 8px #0008;
 }
-#tap.beads::before{
+#tap.beads::before{pointer-events:none;
   content:"";position:absolute;z-index:2;left:calc(50% - 5px);bottom:-13px;
   width:10px;height:19px;border-radius:5px 5px 3px 3px;
   background:linear-gradient(90deg,#654719,#f2d17a 35%,#9b7025 72%,#f6dc91);
   box-shadow:0 1px 3px #0008
 }
-#tap.beads::after{
+#tap.beads::after{pointer-events:none;
   content:"";position:absolute;z-index:1;left:calc(50% - 16px);top:calc(100% + 2px);
   width:32px;height:43px;border-radius:3px 3px 48% 48%;
   background:
@@ -144,7 +144,7 @@ html.focus{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
   background:radial-gradient(circle,#0b2826 0 48%,#b28a37 49% 53%,#f0d27d 54% 58%,#806026 59% 63%,#d7b65e 64% 68%,#142c29 69% 75%,transparent 76%)!important;
   border:2px solid #d8b967;box-shadow:inset 0 0 0 3px #34463b,0 3px 10px #0009;
 }
-#tap.ring::before{
+#tap.ring::before{pointer-events:none;
   content:"";position:absolute;inset:13px;border-radius:50%;
   border:1px solid #d7bd75;background:radial-gradient(circle at 38% 25%,#21443f,#0b2422 72%);
   box-shadow:inset 0 3px 7px #0009,0 1px 3px #fff3
@@ -156,14 +156,14 @@ html.focus{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
   background:linear-gradient(145deg,#496258 0%,#1c3931 27%,#0b211d 75%,#172e27 100%)!important;
   border:2px solid #bda15e;box-shadow:inset 0 2px 5px #fff5,inset 0 -5px 10px #0009,0 5px 10px #0008;
 }
-#tap.digital::before{
+#tap.digital::before{pointer-events:none;
   content:"";position:absolute;left:10px;right:10px;top:18px;height:58px;
   border-radius:9px;background:linear-gradient(145deg,#d8e6bb,#b9d09d 55%,#dce9c6);
   border:4px solid #263c32;box-shadow:inset 0 3px 6px #33432b88,0 1px 2px #fff4
 }
 .digital #num{top:29px;font:700 2rem/1.45 monospace;color:#17291c;text-shadow:0 1px #fff9}
 .digital #of{top:75px;font-size:.68rem;color:#e9e2c9}
-#tap.digital::after{
+#tap.digital::after{pointer-events:none;
   content:"";position:absolute;left:50%;bottom:9px;width:38px;height:38px;margin-left:-19px;
   border-radius:50%;border:2px solid #ead18b;
   background:radial-gradient(circle at 30% 25%,#fff6ce 0 6%,#e7c66e 33%,#b1832b 70%,#644512);
@@ -184,7 +184,7 @@ html.focus{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
 <div class="tools"><progress id="p" value="0" aria-label="التقدم"></progress>
 <button id="minus" aria-label="تصغير الخط">أ−</button><button id="plus" aria-label="تكبير الخط">أ+</button><button id="reset">إعادة</button></div>
 <div id="targets" hidden><button data-t="33">33</button><button data-t="100">100</button><button data-t="1000">1000</button><input id="custom" type="number" min="1" inputmode="numeric" placeholder="عدد آخر" aria-label="هدف مخصص"></div>
-<small class="credit">أمين إدريس · نسألكم الدعاء 🤲 · الإصدار 2.4</small>
+<small class="credit">أمين إدريس · نسألكم الدعاء 🤲 · الإصدار 2.5</small>
 </header>
 <div class="tools" id="extraTools"><button id="myBtn">＋ أذكاري</button><button id="libraryBtn">📚 مكتبة الأذكار</button><button id="historyBtn">📅 السجل</button><button id="backupBtn">💾 نسخة احتياطية</button></div>
 <main id="list"></main>
