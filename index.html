@@ -97,66 +97,49 @@ main{padding-bottom:300px}
 html.focus{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
 #extraTools{flex-wrap:wrap}#extraTools button{flex:1 1 42%;font-size:.9rem}dialog{max-width:min(92vw,520px);max-height:82vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--main);border-radius:18px;padding:18px}dialog::backdrop{background:#000b}dialog label{display:block;margin:12px 0;color:var(--mute)}dialog input,dialog textarea{display:block;width:100%;margin-top:6px;background:var(--bg);color:var(--ink);border:1px solid #456;border-radius:9px;padding:10px;font:inherit}.entry{background:var(--bg);border-radius:12px;padding:12px;margin:8px 0;text-align:right}.entry button{background:var(--main);color:var(--on);border-radius:8px;padding:6px 10px;margin:4px} .entry small{display:block;line-height:1.7}#done #ok{display:block;width:100%;background:var(--gold);color:#000;font-weight:700;font-size:1.2rem;padding:14px;margin-top:8px}#done{cursor:pointer}
 
-/* Tasbih redesign v2.2 — compact three distinct counters */
-#tap{overflow:visible;isolation:isolate;transition:transform .12s ease,filter .2s ease}
-#tap.beads{
-  width:130px;height:130px;border-radius:50%;
-  background:radial-gradient(circle at 50% 45%,#102b28 0 47%,#0a211f 75%,#071715 100%)!important;
-  border:1px solid #b99b55;
-  box-shadow:0 3px 12px #0005,inset 0 2px 7px #ffffff18;
-  padding:0;color:#f5e6bd
-}
-.beads i{
-  width:12px;height:12px;margin:-6px;border-radius:42% 58% 48% 52%;
-  background:radial-gradient(circle at 30% 24%,#8b9290 0 5%,#343b3b 24%,#101718 63%,#05090a 100%);
-  border:1px solid #9ca5a0;opacity:1;
-  box-shadow:inset -1px -2px 3px #000b,inset 1px 1px 2px #ffffff55,0 1px 2px #0009;
-  transform:rotate(18deg)
-}
-.beads i.on{
-  background:radial-gradient(circle at 32% 25%,#fff7c7 0 8%,#ffe17a 25%,#d89a20 68%,#80500a 100%);
-  border-color:#fff0ae;box-shadow:0 0 5px 2px #ffd45a,0 0 13px #ffc43d,inset 0 1px 2px #fff
-}
-.beads #num{font-size:1.75rem;color:#f5d98b;text-shadow:0 1px 5px #000}
-.beads #of{color:#d5c49a;font-size:.72rem}
-#tap.ring{
-  width:130px;height:130px;border-radius:50%;
-  background:radial-gradient(circle,#1c3c35 0 52%,#c7a45a 53% 57%,#273b32 58% 63%,#b18a3d 64% 68%,#10251f 69%)!important;
-  border:2px solid #c8a65b;box-shadow:0 3px 12px #0006,inset 0 0 8px #fff2;
-  padding:0;color:#f8e7b5
-}
-#tap.ring::before{
-  content:"";position:absolute;inset:13px;border-radius:50%;
-  background:linear-gradient(145deg,#233e35,#10231f);
-  border:1px solid #e4c77d;box-shadow:inset 0 2px 8px #0009,0 1px 3px #fff2
-}
-#tap.ring>span{position:relative;z-index:1}
-.ring #num{font-size:1.75rem;color:#f5d98b;text-shadow:0 1px 4px #000}
-.ring #of{font-size:.7rem;color:#d7c79e}
-#tap.digital{
-  width:112px;height:130px;border-radius:18px;
-  padding:13px 10px 0;box-sizing:border-box;
-  background:linear-gradient(145deg,#4b6259,#172d29 48%,#0c1c19)!important;
-  border:2px solid #b5a06b;color:#f8e9bd;
-  box-shadow:inset 0 2px 5px #ffffff38,inset 0 -5px 10px #0008,0 4px 10px #0007
-}
-#tap.digital::before{
-  content:"";position:absolute;left:12px;right:12px;top:13px;height:42px;
-  border-radius:7px;background:linear-gradient(150deg,#d7e4b5,#9caf7b);
-  border:2px solid #34463a;box-shadow:inset 0 2px 5px #40503966
-}
-.digital #num{
-  position:relative;z-index:1;margin-top:0!important;
-  background:none;color:#172619;border-radius:5px;
-  font:700 1.55rem/1.45 monospace;padding:0;text-shadow:0 1px #fff8
-}
-.digital #of{position:relative;z-index:1;color:#e5dfc8;font-size:.66rem}
-#tap.digital::after{
-  content:"";position:absolute;bottom:10px;left:50%;width:34px;height:34px;margin-left:-17px;
-  border-radius:50%;border:2px solid #d2bd83;
-  background:radial-gradient(circle at 32% 25%,#fff6d1 0 5%,#d8b75e 35%,#82632b 78%,#3d321c 100%);
-  box-shadow:0 2px 4px #0009,inset 0 1px 3px #fff9
-}
+/* Tasbih UI 2.3: distinct compact devices, legible count */
+#tap{position:fixed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-sizing:border-box;overflow:visible;isolation:isolate;z-index:16;color:#f8e9c4}
+#tap #num{position:relative;z-index:5;display:block;direction:ltr;font-variant-numeric:tabular-nums;line-height:1.1;margin:0!important}
+#tap #of{position:relative;z-index:5;display:block;line-height:1.2;margin-top:5px}
+
+/* Traditional 33-bead rosary: dark polished beads, cord and a short tassel */
+#tap.beads{width:142px;height:142px;border:0;border-radius:50%;padding:0;
+ background:radial-gradient(circle,#0c2925 0 49%,transparent 50%)!important;
+ box-shadow:none}
+#tap.beads::before{content:"";position:absolute;inset:7px;border:1px solid #b99b59;border-radius:50%;box-shadow:0 2px 7px #0008,inset 0 0 5px #d9bd7655;z-index:0}
+#tap.beads::after{content:"";position:absolute;width:7px;height:22px;left:50%;top:-13px;transform:translateX(-50%);border-radius:5px;background:linear-gradient(90deg,#8b6a2e,#f2d78b,#806027);box-shadow:0 2px 4px #0008;z-index:1}
+#tap.beads i{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;
+ background:radial-gradient(circle at 28% 22%,#aeb8b5 0 8%,#58615f 22%,#202b2a 58%,#080e0e 100%);
+ border:1px solid #9aa6a1;opacity:1;z-index:2;
+ box-shadow:inset -1px -2px 3px #000b,inset 1px 1px 2px #fff7,0 1px 3px #000b}
+#tap.beads i.on{background:radial-gradient(circle at 30% 22%,#fff8d4 0 9%,#ffe18a 26%,#d59b2c 65%,#79500c 100%);
+ border-color:#fff0ad;box-shadow:0 0 6px 3px #ffd35b,0 0 15px #ffc43d,inset 0 1px 2px #fff;transform:scale(1.18)}
+#tap.beads #num{font-size:1.65rem;color:#f5d88a;text-shadow:0 2px 5px #000}
+#tap.beads #of{font-size:.68rem;color:#d7c69c}
+
+/* Electronic ring: gold bezel with a real inset digital display */
+#tap.ring{width:132px;height:132px;border-radius:50%;padding:0;
+ background:radial-gradient(circle,#183a39 0 52%,#d8bd70 53% 57%,#6e572b 58% 61%,#e5ca7c 62% 66%,#263a32 67% 72%,#92713a 73% 76%,transparent 77%)!important;
+ border:0;box-shadow:0 5px 12px #0008}
+#tap.ring::before{content:"";position:absolute;inset:27px;border-radius:50%;
+ background:linear-gradient(145deg,#173b40,#0b242b);border:1px solid #b9a15d;
+ box-shadow:inset 0 3px 9px #0009,0 1px 3px #fff3;z-index:1}
+#tap.ring #num{font-size:1.85rem;color:#ffdf83;text-shadow:0 2px 5px #000;z-index:5}
+#tap.ring #of{font-size:.68rem;color:#e2d7b8;z-index:5}
+
+/* Standalone electronic counter: compact ergonomic body, screen above, button below */
+#tap.digital{width:112px;height:142px;border-radius:22px;padding:0 8px 0;
+ background:linear-gradient(145deg,#52665b 0%,#243e36 28%,#102a25 72%,#081b18 100%)!important;
+ border:2px solid #bba46b;box-shadow:inset 0 2px 5px #ffffff38,inset 0 -5px 9px #0009,0 5px 12px #0008}
+#tap.digital::before{content:"";position:absolute;left:13px;right:13px;top:14px;height:43px;
+ border-radius:7px;background:linear-gradient(160deg,#e1edc4,#a9bf8b 60%,#849e6e);
+ border:3px solid #30483b;box-shadow:inset 0 2px 5px #40503966,0 1px 2px #0008;z-index:1}
+#tap.digital::after{content:"";position:absolute;left:50%;bottom:10px;width:35px;height:35px;transform:translateX(-50%);
+ border-radius:50%;background:radial-gradient(circle at 30% 22%,#fff6d2 0 5%,#e5c66c 32%,#ad812c 70%,#604718 100%);
+ border:2px solid #d9c17e;box-shadow:0 2px 4px #0009,inset 0 1px 3px #fff9;z-index:2}
+#tap.digital #num{position:absolute;top:20px;left:0;right:0;z-index:4;
+ font:700 1.55rem/1.45 monospace;color:#142619;text-shadow:0 1px #fff8}
+#tap.digital #of{position:absolute;top:61px;left:0;right:0;z-index:4;font-size:.63rem;color:#f0e5c6}
 #tap.digital i{display:none!important}
 
 </style>
@@ -171,7 +154,7 @@ html.focus{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
 <div class="tools"><progress id="p" value="0" aria-label="التقدم"></progress>
 <button id="minus" aria-label="تصغير الخط">أ−</button><button id="plus" aria-label="تكبير الخط">أ+</button><button id="reset">إعادة</button></div>
 <div id="targets" hidden><button data-t="33">33</button><button data-t="100">100</button><button data-t="1000">1000</button><input id="custom" type="number" min="1" inputmode="numeric" placeholder="عدد آخر" aria-label="هدف مخصص"></div>
-<small class="credit">أمين إدريس · نسألكم الدعاء 🤲 · الإصدار 2.2</small>
+<small class="credit">أمين إدريس · نسألكم الدعاء 🤲 · الإصدار 2.3</small>
 </header>
 <div class="tools" id="extraTools"><button id="myBtn">＋ أذكاري</button><button id="libraryBtn">📚 مكتبة الأذكار</button><button id="historyBtn">📅 السجل</button><button id="backupBtn">💾 نسخة احتياطية</button></div>
 <main id="list"></main>
