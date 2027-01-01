@@ -56,9 +56,12 @@ main{padding-bottom:300px}
 #sb{position:fixed;inset:auto 0 0 0;display:flex;flex-direction:row;gap:8px;align-items:stretch;background:var(--sb);border-top:2px solid var(--gold);border-radius:0;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));z-index:15}
 #sb button,#sb select{flex:1;min-width:0;width:auto;background:var(--card);color:var(--ink);border-radius:12px;padding:12px 4px;font:inherit;font-weight:700;box-shadow:none;margin:0}
 #menu{display:none;background:var(--card);border-radius:10px;padding:8px 16px}
-.focus header>*:not(#menu):not(.bar){display:none}
-.focus #menu{display:block}
-.focus header{padding-block:6px}
+.focus header>*:not(#menu):not(.bar):not(h1){display:none}
+.focus #menu{display:block;padding:5px 12px;font-size:.9rem}
+.focus header h1{margin:0;font-size:1rem}
+.focus header h1 img{width:26px;height:26px}
+.focus header{padding-block:5px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.focus header .bar{margin-bottom:5px;padding:7px}
 html.focus{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
 #extraTools{flex-wrap:wrap}#extraTools button{flex:1 1 42%;font-size:.9rem}dialog{max-width:min(92vw,520px);max-height:82vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--main);border-radius:18px;padding:18px}dialog::backdrop{background:#000b}dialog label{display:block;margin:12px 0;color:var(--mute)}dialog input,dialog textarea{display:block;width:100%;margin-top:6px;background:var(--bg);color:var(--ink);border:1px solid #456;border-radius:9px;padding:10px;font:inherit}.entry{background:var(--bg);border-radius:12px;padding:12px;margin:8px 0;text-align:right}.entry button{background:var(--main);color:var(--on);border-radius:8px;padding:6px 10px;margin:4px} .entry small{display:block;line-height:1.7}#done #ok{display:block;width:100%;background:var(--gold);color:#000;font-weight:700;font-size:1.2rem;padding:14px;margin-top:8px}#done{cursor:pointer}
 #libQ{width:100%;font:inherit;padding:10px;border-radius:10px;border:0;background:var(--bg);color:var(--ink)}
@@ -117,7 +120,7 @@ main{padding-bottom:370px}
 <div class="tools"><progress id="p" value="0" aria-label="التقدم"></progress>
 <button id="minus" aria-label="تصغير الخط">أ−</button><button id="plus" aria-label="تكبير الخط">أ+</button><button id="reset">إعادة</button></div>
 <div id="targets" hidden><button data-t="33">33</button><button data-t="100">100</button><button data-t="1000">1000</button><input id="custom" type="number" min="1" inputmode="numeric" placeholder="عدد آخر" aria-label="هدف مخصص"></div>
-<small class="credit">نسألكم الدعاء 🤲 · الإصدار 2.9</small>
+<small class="credit">نسألكم الدعاء 🤲 · الإصدار 2.9.1</small>
 <div id="skins" role="group" aria-label="ألوان التطبيق">🎨<button data-skin="night"><i style="background:#0c1d22"></i>ليلي</button><button data-skin="mushaf"><i style="background:#f3ead6"></i>المصحف</button><button data-skin="blue"><i style="background:#15264a"></i>أزرق</button></div>
 </header>
 <div class="tools" id="extraTools"><button id="myBtn">＋ أذكاري</button><button id="libraryBtn">📚 مكتبة الأذكار</button><button id="historyBtn">📅 السجل</button><button id="backupBtn">💾 نسخة احتياطية</button></div>
@@ -237,7 +240,10 @@ $("tap").onpointerdown=e=>{const r=$("tap").getBoundingClientRect();grab=[e.clie
 $("tap").onpointermove=e=>{if(!grab)return;if(!moved&&Math.hypot(e.clientX-grab[0],e.clientY-grab[1])<12)return;if(!moved){moved=true;$("tap").setPointerCapture(e.pointerId)}s.pos=place(e.clientX-grab[2],e.clientY-grab[3])};
 $("tap").onpointerup=$("tap").onpointercancel=()=>{grab=null;if(moved)save()};
 addEventListener("resize",()=>{if(s.pos)place(...s.pos)});
-function focusMode(on){document.documentElement.classList.toggle("focus",on)}
+const headEl=document.querySelector("header");
+function headPad(){document.documentElement.style.scrollPaddingTop=headEl.offsetHeight+(parseFloat(getComputedStyle(headEl).top)||0)+8+"px"}
+function focusMode(on){document.documentElement.classList.toggle("focus",on);headPad()}
+if(window.ResizeObserver)new ResizeObserver(headPad).observe(headEl);
 function start(){if(document.documentElement.classList.contains("focus"))return;focusMode(true);$("list").children[sel].scrollIntoView({block:"start"})}
 const count=$("tap").onclick;
 $("tap").onclick=e=>{if(moved){moved=false;return}start();count(e)};
@@ -315,9 +321,9 @@ $("backupBtn").onclick=()=>openD("backupDlg");$("closeBackup").onclick=()=>close
 $("exportBackup").onclick=()=>{let blob=new Blob([JSON.stringify({app:"Azkar",schema:2,exportedAt:new Date().toISOString(),data:s},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="azkar-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $("importBackup").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(x.app!=="Azkar"||!x.data||!x.data.day||typeof x.data.n!=="object")throw 0;if(!confirm("سيتم استبدال البيانات الحالية. هل تريد المتابعة؟"))return;let old=localStorage.getItem("adhkar");if(old)localStorage.setItem("adhkar-before-restore-"+Date.now(),old);s=x.data;s.customAdhkar=Array.isArray(s.customAdhkar)?s.customAdhkar:[];s.history=s.history||{};save();alert("تمت الاستعادة");location.reload()}catch(_){alert("ملف النسخة الاحتياطية غير صالح.")}finally{e.target.value=""}};
 
-const VER="2.9";
+const VER="2.9.1";
 try{const old=localStorage.getItem("adhkar-ver");
-if(old!==VER&&(old||localStorage.getItem("adhkar")))note("تم التحديث للإصدار "+VER,"الجديد: تحسين شكل أيقونة التطبيق على الشاشة الرئيسية.");
+if(old!==VER&&(old||localStorage.getItem("adhkar")))note("تم التحديث للإصدار "+VER,"الجديد: تصغير الشريط العلوي عشان الذكر يظهر كامل، وتحسين أيقونة التطبيق.");
 localStorage.setItem("adhkar-ver",VER)}catch(e){}
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
