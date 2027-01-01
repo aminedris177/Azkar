@@ -104,6 +104,10 @@ main{padding-bottom:370px}
 #editDlg #ecancel{flex:1}
 .entry.saved{outline:3px solid var(--gold)}
 #editDlg [hidden]{display:none!important}
+html.eco,html.eco body{background:#000!important;overflow:hidden}
+html.eco header,html.eco main,html.eco #sb,html.eco #tnote,html.eco body::before{visibility:hidden}
+html.eco #tap{opacity:.6}
+#hashide{background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 14px}
 </style>
 </head>
 <body>
@@ -116,7 +120,7 @@ main{padding-bottom:370px}
 <div class="tools"><progress id="p" value="0" aria-label="التقدم"></progress>
 <button id="minus" aria-label="تصغير الخط">أ−</button><button id="plus" aria-label="تكبير الخط">أ+</button><button id="reset">إعادة</button></div>
 <div id="targets" hidden><button data-t="33">33</button><button data-t="100">100</button><button data-t="1000">1000</button><input id="custom" type="number" min="1" inputmode="numeric" placeholder="عدد آخر" aria-label="هدف مخصص"></div>
-<small class="credit">نسألكم الدعاء 🤲 · الإصدار 2.5</small>
+<small class="credit">نسألكم الدعاء 🤲 · الإصدار 2.6</small>
 <div id="skins" role="group" aria-label="ألوان التطبيق">🎨<button data-skin="night"><i style="background:#0c1d22"></i>ليلي</button><button data-skin="mushaf"><i style="background:#f3ead6"></i>المصحف</button><button data-skin="blue"><i style="background:#15264a"></i>أزرق</button></div>
 </header>
 <div class="tools" id="extraTools"><button id="myBtn">＋ أذكاري</button><button id="libraryBtn">📚 مكتبة الأذكار</button><button id="historyBtn">📅 السجل</button><button id="backupBtn">💾 نسخة احتياطية</button></div>
@@ -125,7 +129,7 @@ main{padding-bottom:370px}
 <dialog id="manageDlg"><h2>أذكاري</h2><label>عنوان اختياري<input id="customTitle" placeholder="مثلاً: ذكر أحبّه"></label><label>نص الذكر<textarea id="customText" rows="4" placeholder="اكتب الذكر أو الصقه هنا"></textarea></label><label>عدد التكرار<input id="customCount" type="number" min="1" value="33"></label><button class="bar" id="saveCustom">حفظ الذكر</button><div id="customItems"></div><button id="closeManage">إغلاق</button></dialog>
 <dialog id="editDlg"><h2 id="etitle" tabindex="-1"></h2><div id="etext"></div><textarea id="efree" rows="4" aria-label="نص الذكر"></textarea><div class="row"><button id="minus1" aria-label="أقل">−</button><input id="ecount" type="number" min="1" inputmode="numeric" aria-label="التكرار"><button id="plus1" aria-label="أكثر">+</button></div><div class="row" id="presets"><button>1</button><button>3</button><button>7</button><button>33</button><button>100</button></div><div class="row"><button id="esave">حفظ</button><button id="ecancel">إلغاء</button></div></dialog>
 <dialog id="libraryDlg"><h2>مكتبة الأذكار</h2><p><small>اختر ذكراً لإضافته إلى أذكاري. المصدر موضح مع كل ذكر.</small></p><input id="libQ" type="search" placeholder="ابحث في المكتبة" aria-label="بحث"><div class="tabrow"><div id="libTabs"></div><button id="more" aria-label="أقسام أكثر">‹</button></div><button id="allTabs">كل الأقسام ▾</button><div id="libraryItems"></div><button id="closeLibrary">إغلاق</button></dialog>
-<dialog id="historyDlg"><h2>سجل النشاط اليومي</h2><div id="historyContent"></div><button id="closeHistory">إغلاق</button></dialog>
+<dialog id="historyDlg"><h2>سجل النشاط اليومي</h2><button id="hashide"></button><p><small>الحسنات تقديرية: كل ذكر بعشرة، وكل حرف من آية الكرسي والمعوذات بعشر. والله يضاعف لمن يشاء.</small></p><div id="historyContent"></div><button id="closeHistory">إغلاق</button></dialog>
 <dialog id="backupDlg"><h2>النسخ الاحتياطي والاستعادة</h2><p>تصدير بياناتك أو استعادة نسخة سابقة. الاستعادة تستبدل البيانات الحالية بعد موافقتك.</p><button class="bar" id="exportBackup">تنزيل نسخة احتياطية</button><label>استعادة ملف JSON<input id="importBackup" type="file" accept="application/json,.json"></label><button id="closeBackup">إغلاق</button></dialog>
 
 <button id="tap" aria-label="سبّح، واسحب للتحريك"><span id="num" aria-live="polite"></span><span id="of"></span></button>
@@ -254,6 +258,22 @@ $("minus").onclick=()=>{s.fs=Math.max(1.2,s.fs-.2);save();draw()};
 $("reset").onclick=()=>{if(cur===FREE)s.free=[];else s.n[cur]=[];sel=0;hist=[];save();draw()};
 draw();
 if(s.pos)place(...s.pos);
+const hidden=()=>{try{return localStorage.getItem("adhkar-hidehas")==="1"}catch(e){return false}};
+const QURAN=new Set([kursi,...quls.map(x=>x[0])]);
+const worth=t=>QURAN.has(t)?10*(t.match(/[\u0621-\u063A\u0641-\u064A\u0671]/g)||[]).length:10;
+function add(v){s.has=s.has||{};s.has[day]=Math.max(0,(s.has[day]||0)+v);save()}
+const eco=on=>document.documentElement.classList.toggle("eco",on);
+const tapBefore=$("tap").onclick;
+$("tap").onclick=e=>{const tab=cur,i=sel,before=counts(tab)[i]||0,item=sets[tab][i];tapBefore(e);
+if(!item||(counts(tab)[i]||0)<=before)return;add(worth(item[0]));
+if(tab===FREE&&(goal()>=100||counts(tab)[i]>goal()))eco(true)};
+const undoBefore=$("undo").onclick;
+$("undo").onclick=()=>{const h=hist[hist.length-1];if(!h)return;const before=counts(h[0])[h[1]]||0;undoBefore();if((counts(h[0])[h[1]]||0)<before)add(-worth(sets[h[0]][h[1]][0]))};
+addEventListener("click",e=>{if(document.documentElement.classList.contains("eco")&&!e.target.closest("#tap,#done")){e.stopPropagation();e.preventDefault();eco(false)}},true);
+const histBefore=$("historyBtn").onclick;
+const label=()=>$("hashide").textContent=hidden()?"إظهار الحسنات":"إخفاء الحسنات";
+$("historyBtn").onclick=()=>{label();histBefore()};
+$("hashide").onclick=()=>{try{localStorage.setItem("adhkar-hidehas",hidden()?"0":"1")}catch(e){}label();$("historyDlg").close();histBefore()};
 function note(t,d){clearTimeout(hide);shownAt=0;$("dt").textContent=t;$("dd").textContent=d;$("ok").textContent="حسنًا";if($("done").showModal)$("done").showModal()}
 
 function openD(id){$(id).showModal()}
@@ -293,14 +313,14 @@ document.querySelectorAll("#skins button").forEach(b=>b.onclick=()=>skin(b.datas
 {let k;try{k=localStorage.getItem("adhkar-skin")}catch(e){}skin(k)}
 $("libraryBtn").onclick=()=>{renderLib();openD("libraryDlg")};
 $("closeLibrary").onclick=()=>closeD("libraryDlg");
-$("historyBtn").onclick=()=>{let dates=Object.keys(s.history||{}).sort().reverse();let htmlFor=n=>dates.slice(0,n).map(d=>{let h=s.history[d],total=Object.values(h.counts||{}).flat().reduce((a,b)=>a+(+b||0),0)+(h.free||[]).reduce((a,b)=>a+(+b||0),0);return `<div class="entry"><b>${esc(d)}</b><div>إجمالي العدّات المسجلة: ${total}</div></div>`}).join("")||"<small>سيظهر السجل بعد الاستخدام.</small>";$("historyContent").innerHTML="<h3>آخر 7 أيام</h3>"+htmlFor(7)+"<h3>آخر 30 يوماً</h3>"+htmlFor(30);openD("historyDlg")};$("closeHistory").onclick=()=>closeD("historyDlg");
+$("historyBtn").onclick=()=>{let dates=Object.keys(s.history||{}).sort().reverse();let htmlFor=n=>(hidden()?"":`<p><b>مجموع الحسنات التقديري: ${dates.slice(0,n).reduce((a,d)=>a+((s.has||{})[d]||0),0)}</b></p>`)+dates.slice(0,n).map(d=>{let h=s.history[d],total=Object.values(h.counts||{}).flat().reduce((a,b)=>a+(+b||0),0)+(h.free||[]).reduce((a,b)=>a+(+b||0),0);return `<div class="entry"><b>${esc(d)}</b><div>إجمالي العدّات المسجلة: ${total}${hidden()?"":"<br>أقل المرجوّ من الحسنات (تقديري): "+((s.has||{})[d]||0)}</div></div>`}).join("")||"<small>سيظهر السجل بعد الاستخدام.</small>";$("historyContent").innerHTML="<h3>آخر 7 أيام</h3>"+htmlFor(7)+"<h3>آخر 30 يوماً</h3>"+htmlFor(30);openD("historyDlg")};$("closeHistory").onclick=()=>closeD("historyDlg");
 $("backupBtn").onclick=()=>openD("backupDlg");$("closeBackup").onclick=()=>closeD("backupDlg");
 $("exportBackup").onclick=()=>{let blob=new Blob([JSON.stringify({app:"Azkar",schema:2,exportedAt:new Date().toISOString(),data:s},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="azkar-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $("importBackup").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(x.app!=="Azkar"||!x.data||!x.data.day||typeof x.data.n!=="object")throw 0;if(!confirm("سيتم استبدال البيانات الحالية. هل تريد المتابعة؟"))return;let old=localStorage.getItem("adhkar");if(old)localStorage.setItem("adhkar-before-restore-"+Date.now(),old);s=x.data;s.customAdhkar=Array.isArray(s.customAdhkar)?s.customAdhkar:[];s.history=s.history||{};save();alert("تمت الاستعادة");location.reload()}catch(_){alert("ملف النسخة الاحتياطية غير صالح.")}finally{e.target.value=""}};
 
-const VER="2.5";
+const VER="2.6";
 try{const old=localStorage.getItem("adhkar-ver");
-if(old!==VER&&(old||localStorage.getItem("adhkar")))note("تم التحديث للإصدار "+VER,"الجديد: ثلاثة ألوان للتطبيق، ومكتبة أوضح، وتعديل أسهل في أذكاري.");
+if(old!==VER&&(old||localStorage.getItem("adhkar")))note("تم التحديث للإصدار "+VER,"الجديد: وضع توفير البطارية في السبحة الحرة، وعداد تقديري للحسنات في السجل.");
 localStorage.setItem("adhkar-ver",VER)}catch(e){}
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
