@@ -33,32 +33,11 @@ small{color:var(--mute)}
 main{padding-bottom:330px}
 #sb{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -4px 20px #0003;padding:8px 8px calc(10px + env(safe-area-inset-bottom,0px));text-align:center}
 #style{background:none;color:var(--mute);padding:4px}
-#tap{display:block;position:relative;margin:4px auto;width:200px;height:200px;border-radius:50%;background:none;touch-action:manipulation;user-select:none}
-#num{display:block;font-size:3rem;font-weight:700;direction:ltr;font-variant-numeric:tabular-nums}
-#of{color:var(--mute)}
-#tap:active{transform:scale(.96)}
-.ring{background:conic-gradient(var(--gold) var(--a),var(--bg) 0)!important}
-.ring::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--card)}
-.ring>span{position:relative}
-.beads i{position:absolute;width:15px;height:15px;margin:-7.5px;border-radius:50%;background:var(--mute);opacity:.3}
-.beads i.on{background:var(--gold);opacity:1}
-#tap.digital{width:170px;height:215px;border-radius:48% 48% 45% 45%;background:linear-gradient(150deg,#17877c,#07403b)!important;color:#fff;padding:26px 18px 0;box-shadow:inset 0 3px 8px #fff5,0 8px 14px #0005}
-.digital #num{background:#c5d9b0;color:#14240f;border-radius:10px;font-family:monospace;padding:4px}
-.digital #of{color:#fff}
-.digital::after{content:"";position:absolute;bottom:18px;left:50%;width:66px;height:66px;margin-left:-33px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#c99a2e 70%)}
-.digital i{display:none}
 main{padding-bottom:220px}
 #sb{display:flex;align-items:center;justify-content:space-around;border-radius:20px 20px 0 0}
 .side{display:flex;flex-direction:column;gap:8px;width:88px}
 .side button,#targets button,#targets input,#done button{background:var(--bg);border-radius:10px;padding:8px}
 #style{color:var(--ink)}
-#tap{width:130px;height:130px;margin:0}
-#num{font-size:2rem}
-#of{font-size:.85rem}
-.beads i{width:10px;height:10px;margin:-5px}
-.ring::before{inset:9px}
-#tap.digital{width:112px;height:142px;padding:14px 12px 0}
-.digital::after{width:44px;height:44px;margin-left:-22px;bottom:12px}
 #targets{display:flex;gap:6px;margin-top:8px}
 #targets[hidden]{display:none}
 #targets input{flex:1;min-width:0;border:0;font:inherit;color:var(--ink)}
@@ -73,189 +52,29 @@ main{padding-bottom:220px}
 #sb{background:linear-gradient(145deg,#23464e,#0d1f24);box-shadow:0 18px 30px #000a,0 6px 10px #0008,inset 0 2px 2px #fff3,inset 0 -5px 8px #0009}
 #sb .side button,#sb select{background:linear-gradient(#24464e,#12282e);box-shadow:0 4px 0 #061114,inset 0 1px 1px #fff3;margin-bottom:4px}
 #sb .side button:active{transform:translateY(3px);box-shadow:0 1px 0 #061114}
-#tap{transition:transform .07s;filter:drop-shadow(0 10px 8px #000a)}
-#tap:active{transform:translateY(5px) scale(.97);filter:drop-shadow(0 3px 3px #000a)}
-#tap.digital{background:radial-gradient(circle at 30% 18%,#4fd0c0,#127066 45%,#042b28)!important;box-shadow:inset 0 4px 6px #fff6,inset 0 -10px 14px #0009}
-.digital #num{box-shadow:inset 0 3px 6px #0008;border:3px solid #052f2b}
-.digital::after{background:radial-gradient(circle at 35% 28%,#fff8d8,#e3b957 40%,#7d5a0e);box-shadow:0 5px 0 #5a400a,0 8px 8px #0009}
-.digital:active::after{transform:translateY(4px);box-shadow:0 1px 0 #5a400a}
-.beads i{background:radial-gradient(circle at 32% 28%,#eee,#6d8a86 45%,#213633);opacity:.65;box-shadow:0 2px 3px #000b}
-.beads i.on{background:radial-gradient(circle at 32% 28%,#fff6cc,#e3b957 45%,#7a560a)}
-.ring{box-shadow:inset 0 3px 5px #000a,0 2px 2px #fff3}
-.ring::before{background:radial-gradient(circle at 35% 25%,#2e5a63,#10252b 70%)!important;box-shadow:0 4px 8px #000a,inset 0 2px 2px #fff3}
 main{padding-bottom:300px}
 #sb{position:fixed;inset:auto 0 0 0;display:flex;flex-direction:row;gap:8px;align-items:stretch;background:#081418;border-top:2px solid var(--gold);border-radius:0;padding:10px 8px calc(10px + env(safe-area-inset-bottom,0px));z-index:15}
 #sb button,#sb select{flex:1;min-width:0;width:auto;background:var(--card);color:var(--ink);border-radius:12px;padding:12px 4px;font:inherit;font-weight:700;box-shadow:none;margin:0}
-#tap{position:fixed;left:10px;bottom:calc(84px + env(safe-area-inset-bottom,0px));margin:0;z-index:16;touch-action:none;user-select:none}
-#tap.beads{background:#10252bee!important}
-#tap.digital{height:178px}.digital #num{font-size:1.7rem;line-height:1.3}.digital #of{display:block;line-height:1.4}
-.digital::after{width:38px;height:38px;margin-left:-19px;bottom:10px}
 #menu{display:none;background:var(--card);border-radius:10px;padding:8px 16px}
 .focus header>*:not(#menu):not(.bar){display:none}
 .focus #menu{display:block}
 .focus header{padding-block:6px}
 html.focus{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
 #extraTools{flex-wrap:wrap}#extraTools button{flex:1 1 42%;font-size:.9rem}dialog{max-width:min(92vw,520px);max-height:82vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--main);border-radius:18px;padding:18px}dialog::backdrop{background:#000b}dialog label{display:block;margin:12px 0;color:var(--mute)}dialog input,dialog textarea{display:block;width:100%;margin-top:6px;background:var(--bg);color:var(--ink);border:1px solid #456;border-radius:9px;padding:10px;font:inherit}.entry{background:var(--bg);border-radius:12px;padding:12px;margin:8px 0;text-align:right}.entry button{background:var(--main);color:var(--on);border-radius:8px;padding:6px 10px;margin:4px} .entry small{display:block;line-height:1.7}#done #ok{display:block;width:100%;background:var(--gold);color:#000;font-weight:700;font-size:1.2rem;padding:14px;margin-top:8px}#done{cursor:pointer}
-
-/* v2.4 — hand-built tasbih shapes; all modes stay in the compact floating position */
-#tap{
-  position:fixed!important;left:16px;right:auto;
-  bottom:calc(112px + env(safe-area-inset-bottom,0px));
-  margin:0!important;z-index:16;overflow:visible!important;
-  display:block;isolation:isolate;touch-action:none;
-  filter:drop-shadow(0 7px 8px #0009);
-}
-#tap #num,#tap #of{position:absolute;left:0;right:0;text-align:center;z-index:3;pointer-events:none}
-#tap.beads{
-  width:132px!important;height:132px!important;border-radius:50%;
-  background:radial-gradient(circle at 50% 50%,#092c27 0 49%,#0c2825 51% 62%,transparent 63%)!important;
-  border:2px solid #c5a252;
-  box-shadow:inset 0 0 0 3px #182e2a,inset 0 0 0 5px #d0b46d,0 3px 8px #0008;
-}
-#tap.beads::before{pointer-events:none;
-  content:"";position:absolute;z-index:2;left:calc(50% - 5px);bottom:-13px;
-  width:10px;height:19px;border-radius:5px 5px 3px 3px;
-  background:linear-gradient(90deg,#654719,#f2d17a 35%,#9b7025 72%,#f6dc91);
-  box-shadow:0 1px 3px #0008
-}
-#tap.beads::after{pointer-events:none;
-  content:"";position:absolute;z-index:1;left:calc(50% - 16px);top:calc(100% + 2px);
-  width:32px;height:43px;border-radius:3px 3px 48% 48%;
-  background:
-    repeating-linear-gradient(78deg,transparent 0 2px,#111 2px 3px,transparent 3px 5px),
-    repeating-linear-gradient(102deg,#17201e 0 2px,#77817b 2px 3px,#090e0d 3px 5px);
-  clip-path:polygon(16% 0,84% 0,100% 75%,76% 100%,24% 100%,0 75%);
-  filter:drop-shadow(0 2px 2px #0009)
-}
-#tap.beads i{
-  position:absolute;width:13px;height:13px;margin:-6.5px;border-radius:48% 52% 46% 54%;
-  background:radial-gradient(circle at 28% 22%,#cbd4d2 0 5%,#6b7775 18%,#202a2b 55%,#050b0c 82%);
-  border:1px solid #a9b4b1;opacity:1;
-  box-shadow:inset -2px -2px 3px #000b,inset 1px 1px 2px #fff7,0 1px 2px #000a
-}
-#tap.beads i.on{
-  background:radial-gradient(circle at 28% 22%,#fff9d4 0 8%,#ffe78b 23%,#dca52d 68%,#80530a 100%);
-  border-color:#fff0ad;box-shadow:0 0 7px 3px #ffce4c,0 0 17px #ffbd36,inset 0 1px 2px #fff
-}
-.beads #num{top:37px;font-size:1.8rem;line-height:1.2;color:#f6d779;text-shadow:0 2px 4px #000}
-.beads #of{top:91px;font-size:.72rem;line-height:1.3;color:#d7c9a5}
-#tap.ring{
-  width:126px!important;height:126px!important;border-radius:50%;
-  background:radial-gradient(circle,#0b2826 0 48%,#b28a37 49% 53%,#f0d27d 54% 58%,#806026 59% 63%,#d7b65e 64% 68%,#142c29 69% 75%,transparent 76%)!important;
-  border:2px solid #d8b967;box-shadow:inset 0 0 0 3px #34463b,0 3px 10px #0009;
-}
-#tap.ring::before{pointer-events:none;
-  content:"";position:absolute;inset:13px;border-radius:50%;
-  border:1px solid #d7bd75;background:radial-gradient(circle at 38% 25%,#21443f,#0b2422 72%);
-  box-shadow:inset 0 3px 7px #0009,0 1px 3px #fff3
-}
-.ring #num{top:31px;font-size:1.85rem;line-height:1.2;color:#f7d778;text-shadow:0 2px 4px #000}
-.ring #of{top:87px;font-size:.72rem;line-height:1.3;color:#e1d4b4}
-#tap.digital{
-  width:112px!important;height:146px!important;border-radius:25px 25px 31px 31px;
-  background:linear-gradient(145deg,#496258 0%,#1c3931 27%,#0b211d 75%,#172e27 100%)!important;
-  border:2px solid #bda15e;box-shadow:inset 0 2px 5px #fff5,inset 0 -5px 10px #0009,0 5px 10px #0008;
-}
-#tap.digital::before{pointer-events:none;
-  content:"";position:absolute;left:10px;right:10px;top:18px;height:58px;
-  border-radius:9px;background:linear-gradient(145deg,#d8e6bb,#b9d09d 55%,#dce9c6);
-  border:4px solid #263c32;box-shadow:inset 0 3px 6px #33432b88,0 1px 2px #fff4
-}
-.digital #num{top:25px;font:700 1.9rem/1.35 monospace;color:#17291c;text-shadow:0 1px #fff9}
-.digital #of{top:82px;font-size:.68rem;line-height:1.25;color:#e9e2c9}
-#tap.digital::after{pointer-events:none;
-  content:"";position:absolute;left:50%;bottom:9px;width:38px;height:38px;margin-left:-19px;
-  border-radius:50%;border:2px solid #ead18b;
-  background:radial-gradient(circle at 30% 25%,#fff6ce 0 6%,#e7c66e 33%,#b1832b 70%,#644512);
-  box-shadow:0 2px 4px #0009,inset 0 2px 3px #fff9
-}
-#tap.digital:active::after{transform:translateY(2px)}
-#tap.digital i{display:none!important}
-
-
-/* v2.7: explicit separated counter typography and visible release number */
-#tap #num{margin:0!important;display:block!important;position:absolute!important;left:0;right:0;text-align:center;z-index:4;line-height:1.15!important}
-#tap #of{margin:0!important;display:block!important;position:absolute!important;left:0;right:0;text-align:center;z-index:4;line-height:1.25!important;white-space:nowrap}
-#tap.beads #num{top:34px!important}
-#tap.beads #of{top:91px!important}
-#tap.ring #num{top:28px!important}
-#tap.ring #of{top:87px!important}
-#tap.digital #num{top:25px!important}
-#tap.digital #of{top:88px!important}
-
-
-/* v2.8 visual correction: readable count, separated target label, refined tassel and ring */
-#tap #num{
-  margin:0!important;display:block!important;position:absolute!important;
-  left:0!important;right:0!important;text-align:center!important;
-  z-index:5!important;line-height:1.1!important;font-weight:700!important;
-  white-space:nowrap!important;transform:none!important;
-}
-#tap #of{
-  margin:0!important;display:block!important;position:absolute!important;
-  left:0!important;right:0!important;text-align:center!important;
-  z-index:5!important;line-height:1.2!important;white-space:nowrap!important;
-  transform:none!important;
-}
-/* Ordinary 33-bead tasbih */
-#tap.beads #num{top:34px!important;font-size:1.45rem!important}
-#tap.beads #of{top:91px!important;font-size:.82rem!important}
-/* Electronic ring: slimmer bezel, readable small display */
-#tap.ring{
-  width:118px!important;height:118px!important;border-radius:50%!important;
-  background:radial-gradient(circle,#0b2826 0 55%,#92702c 56% 59%,#e4c46d 60% 64%,#6d5120 65% 68%,#c9a650 69% 73%,transparent 74%)!important;
-  border:1px solid #d8b967!important;
-  box-shadow:inset 0 0 0 2px #34463b,0 3px 9px #0008!important;
-}
-#tap.ring::before{
-  content:"";position:absolute;inset:17px!important;border-radius:50%;
-  border:1px solid #cdb36b;background:radial-gradient(circle at 38% 25%,#21443f,#0b2422 72%);
-  box-shadow:inset 0 3px 7px #0009,0 1px 3px #fff3;pointer-events:none;
-}
-#tap.ring #num{top:35px!important;font-size:1.4rem!important;color:#f7d778!important}
-#tap.ring #of{top:75px!important;font-size:.78rem!important;color:#e1d4b4!important}
-/* Digital counter: count sits entirely inside LCD; target line below it, clear of button */
-#tap.digital{
-  width:104px!important;height:138px!important;border-radius:22px 22px 27px 27px!important;
-}
-#tap.digital::before{
-  left:8px!important;right:8px!important;top:15px!important;height:57px!important;
-  border-radius:9px!important;border-width:3px!important;
-}
-#tap.digital #num{top:28px!important;font-size:1.42rem!important;line-height:1.05!important;color:#17291c!important}
-#tap.digital #of{top:78px!important;font-size:.72rem!important;color:#e9e2c9!important}
-#tap.digital::after{
-  width:34px!important;height:34px!important;margin-left:-17px!important;bottom:7px!important;
-}
-/* Softer, tapered hanging tassel made from separate-looking strands */
-#tap.beads::after{
-  left:calc(50% - 15px)!important;top:calc(100% + 1px)!important;
-  width:30px!important;height:37px!important;border-radius:2px 2px 48% 48%!important;
-  background:
-    repeating-linear-gradient(78deg,transparent 0 2px,#c6c8b7 2px 2.8px,transparent 2.8px 4.2px),
-    repeating-linear-gradient(102deg,#080d0d 0 2px,#59615a 2px 2.8px,#111918 2.8px 4.5px);
-  clip-path:polygon(23% 0,77% 0,94% 68%,70% 100%,30% 100%,6% 68%)!important;
-  filter:drop-shadow(0 1px 2px #000b)!important;
-}
-
-
-/* v2.9: remove rectangular mobile tap/focus flash while preserving press feedback */
-#tap{
-  -webkit-appearance:none!important;appearance:none!important;
-  -webkit-tap-highlight-color:transparent!important;
-  outline:none!important;background-clip:padding-box!important;
-  overflow:visible!important;
-}
-#tap:active,#tap:focus,#tap:focus-visible{
-  -webkit-tap-highlight-color:transparent!important;
-  outline:none!important;
-  background-color:transparent!important;
-  box-shadow:inherit;
-}
-#tap.beads:active,#tap.beads:focus{border-radius:50%!important}
-#tap.ring:active,#tap.ring:focus{border-radius:50%!important}
-#tap.digital:active,#tap.digital:focus{border-radius:22px 22px 27px 27px!important}
-
+#libQ{width:100%;font:inherit;padding:10px;border-radius:10px;border:0;background:var(--bg);color:var(--ink)}
+#libTabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+#libTabs button{flex:none;background:var(--bg);border-radius:20px;padding:8px 14px}
+#libTabs button[aria-pressed="true"]{background:var(--gold);color:#000;font-weight:700}
+#libraryItems .entry>div{font-family:Amiri,serif;font-size:1.3rem;line-height:2}
+#tap{position:fixed;left:8px;bottom:calc(140px + env(safe-area-inset-bottom,0px));width:158px;height:198px;margin:0;padding:0;background:none;border:0;z-index:16;touch-action:none;user-select:none;filter:drop-shadow(0 10px 10px #000c);font-family:Tajawal,system-ui,sans-serif}
+#tap svg{width:100%;height:100%;display:block;pointer-events:none}
+#tap:active{transform:scale(.96)}
+#tap:active .push{transform:translateY(3px)}
+main{padding-bottom:370px}
+#sb{flex-wrap:wrap}
+#types{display:flex;gap:8px;width:100%}
+#sb #types button{font-size:.8rem;padding:9px 2px;border:1px solid var(--gold)}
+#sb #types button[aria-pressed="true"]{background:var(--gold);color:#000}
 </style>
 </head>
 <body>
@@ -268,17 +87,18 @@ html.focus{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
 <div class="tools"><progress id="p" value="0" aria-label="التقدم"></progress>
 <button id="minus" aria-label="تصغير الخط">أ−</button><button id="plus" aria-label="تكبير الخط">أ+</button><button id="reset">إعادة</button></div>
 <div id="targets" hidden><button data-t="33">33</button><button data-t="100">100</button><button data-t="1000">1000</button><input id="custom" type="number" min="1" inputmode="numeric" placeholder="عدد آخر" aria-label="هدف مخصص"></div>
-<small class="credit">أمين إدريس · نسألكم الدعاء 🤲 · الإصدار 2.7</small>
+<small class="credit">أمين إدريس · نسألكم الدعاء 🤲 · الإصدار 2.3</small>
 </header>
 <div class="tools" id="extraTools"><button id="myBtn">＋ أذكاري</button><button id="libraryBtn">📚 مكتبة الأذكار</button><button id="historyBtn">📅 السجل</button><button id="backupBtn">💾 نسخة احتياطية</button></div>
+<p id="tnote" hidden style="max-width:640px;margin:0 auto;padding:0 12px;color:var(--mute);font-size:.85rem">أدعية منقولة من صور، وتحتاج مراجعة المصدر واللفظ.</p>
 <main id="list"></main>
 <dialog id="manageDlg"><h2>أذكاري</h2><label>عنوان اختياري<input id="customTitle" placeholder="مثلاً: ذكر أحبّه"></label><label>نص الذكر<textarea id="customText" rows="4" placeholder="اكتب الذكر أو الصقه هنا"></textarea></label><label>عدد التكرار<input id="customCount" type="number" min="1" value="33"></label><button class="bar" id="saveCustom">حفظ الذكر</button><div id="customItems"></div><button id="closeManage">إغلاق</button></dialog>
-<dialog id="libraryDlg"><h2>مكتبة الأذكار</h2><p><small>اختر ذكراً لإضافته إلى أذكاري. المصدر موضح مع كل ذكر.</small></p><div id="libraryItems"></div><button id="closeLibrary">إغلاق</button></dialog>
+<dialog id="libraryDlg"><h2>مكتبة الأذكار</h2><p><small>اختر ذكراً لإضافته إلى أذكاري. المصدر موضح مع كل ذكر.</small></p><input id="libQ" type="search" placeholder="ابحث في المكتبة" aria-label="بحث"><div id="libTabs"></div><div id="libraryItems"></div><button id="closeLibrary">إغلاق</button></dialog>
 <dialog id="historyDlg"><h2>سجل النشاط اليومي</h2><div id="historyContent"></div><button id="closeHistory">إغلاق</button></dialog>
 <dialog id="backupDlg"><h2>النسخ الاحتياطي والاستعادة</h2><p>تصدير بياناتك أو استعادة نسخة سابقة. الاستعادة تستبدل البيانات الحالية بعد موافقتك.</p><button class="bar" id="exportBackup">تنزيل نسخة احتياطية</button><label>استعادة ملف JSON<input id="importBackup" type="file" accept="application/json,.json"></label><button id="closeBackup">إغلاق</button></dialog>
 
 <button id="tap" aria-label="سبّح، واسحب للتحريك"><span id="num" aria-live="polite"></span><span id="of"></span></button>
-<div id="sb"><button id="undo">↶ تراجع</button><select id="snd" aria-label="صوت السبحة"><option value="wood">🔊 خشب</option><option value="crystal">🔊 كريستال</option><option value="plastic">🔊 بلاستيك</option><option value="stone">🔊 حجر</option><option value="off">🔇 صامت</option></select><button id="style"></button></div>
+<div id="sb"><div id="types"><button data-st="digital">📟 إلكترونية</button><button data-st="ring">💍 خاتم</button><button data-st="beads">📿 عادية</button></div><button id="reset2">⟳ إعادة</button><button id="undo">↶ تراجع</button><select id="snd" aria-label="صوت السبحة"><option value="wood">🔊 خشب</option><option value="crystal">🔊 كريستال</option><option value="plastic">🔊 بلاستيك</option><option value="stone">🔊 حجر</option><option value="off">🔇 صامت</option></select><button id="style" hidden></button></div>
 <dialog id="done"><h2 id="dt"></h2><p id="dd"></p><button id="ok">الحمد لله</button></dialog>
 <script>
 const B="بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\n";
@@ -301,6 +121,7 @@ sets["صلِّ على النبي"]=[
 ["اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ النَّبِيِّ الْأُمِّيِّ وَعَلَىٰ آلِ مُحَمَّدٍ",33],
 ["اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَىٰ مُحَمَّدٍ وَعَلَىٰ آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَىٰ إِبْرَاهِيمَ وَعَلَىٰ آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",10],
 ["الصلاة العظيمية\nاللَّهُمَّ إِنِّي أَسْأَلُكَ بِنُورِ وَجْهِ اللَّهِ الْعَظِيمِ، الَّذِي مَلَأَ أَرْكَانَ عَرْشِ اللَّهِ الْعَظِيمِ، وَقَامَتْ بِهِ عَوَالِمُ اللَّهِ الْعَظِيمِ، أَنْ تُصَلِّيَ عَلَىٰ مَوْلَانَا مُحَمَّدٍ ذِي الْقَدْرِ الْعَظِيمِ، وَعَلَىٰ آلِ نَبِيِّ اللَّهِ الْعَظِيمِ، بِقَدْرِ عَظَمَةِ ذَاتِ اللَّهِ الْعَظِيمِ، فِي كُلِّ لَمْحَةٍ وَنَفَسٍ عَدَدَ مَا فِي عِلْمِ اللَّهِ الْعَظِيمِ، صَلَاةً دَائِمَةً بِدَوَامِ اللَّهِ الْعَظِيمِ، تَعْظِيمًا لِحَقِّكَ يَا مَوْلَانَا يَا مُحَمَّدُ يَا ذَا الْخُلُقِ الْعَظِيمِ، وَسَلِّمْ عَلَيْهِ وَعَلَىٰ آلِهِ مِثْلَ ذَٰلِكَ، وَاجْمَعْ بَيْنِي وَبَيْنَهُ كَمَا جَمَعْتَ بَيْنَ الرُّوحِ وَالنَّفْسِ، ظَاهِرًا وَبَاطِنًا، يَقَظَةً وَمَنَامًا، وَاجْعَلْهُ يَا رَبِّ رُوحًا لِذَاتِي مِنْ جَمِيعِ الْوُجُوهِ فِي الدُّنْيَا قَبْلَ الْآخِرَةِ يَا عَظِيمُ",3]];
+sets["التحصين"]=[["أعوذ بوجه الله الكريم، وبكلمات الله التامات، التي لا يجاوزهن بر ولا فاجر، من شر ما ذرأ في الأرض، ومن شر ما يخرج منها، ومن شر ما يعرج في السماء، ومن شر ما ينزل منها، ومن شر فتن الليل والنهار، ومن شر طوارق الليل والنهار إلا طارقًا يطرق بخير يا رحمن", 1], ["الله أكبر الله أكبر، الله أعز من خلقه جميعًا، الله أعز مما أخاف وأحاذر، أعوذ بالله الذي لا إله إلا هو، الممسك السماء أن تقع على الأرض إلا بإذنه، من شر عدوك إبليس وأتباعه وأشياعه من الجن والإنس، اللهم كن لي جارًا من شرهم، جل ثناؤك وعز جارك ولا إله غيرك، اللهم إني أعوذ بك أن يفرط علي أحد منهم أو أن يطغى", 3], ["بسم الله، آمنت بالله الذي ليس منه شيء ممتنع، وبعزة الله التي لا ترام ولا تضام، وبسلطان الله المنيع نحتجب، وبأسماء الله الحسنى كلها عائذ من شياطين الإنس والجن، ومن شر كل معلن أو مسر، ومن شر ما يسرح بالليل ويكمن في النهار، ومن شر ما يكمن بالليل ويسرح بالنهار، ومن شر إبليس وجنوده، ومن شر كل دابة ربي آخذ بناصيتها إن ربي على صراط مستقيم، أعوذ بالله مما استعاذ منه محمد (صلى الله عليه وسلم) وموسى وعيسى وإبراهيم الذي وفى، من شر ما خلق وذرأ وبرأ، ومن شر إبليس وجنوده، ومن شر ما يبغي …", 1], ["اللهم احرسنا بعينك التي لا تنام، واحفظنا بركنك الذي لا يرام، وارحمنا بقدرتك علينا، لا نهلك وأنت رجاؤنا، يا الله يا الله يا الله", 1], ["حصنت نفسي ومالي وأهلي وكل شيء أعطانيه ربي بالحي القيوم الذي لا يموت أبدًا، ودفعت عنهم السوء بلا حول ولا قوة إلا بالله العلي العظيم", 1], ["اللهم إني أشكو إليك ضعف قوتي، وقلة حيلتي، وهواني على الناس، يا أرحم الراحمين، أنت رب المستضعفين وأنت ربي، إلى من تكلني؟ إلى بعيد يتجهمني أم إلى عدو ملكته أمري؟ إن لم يكن بك غضب علي فلا أبالي، ولكن عافيتك أوسع لي، أعوذ بنور وجهك الكريم الذي أشرقت له الظلمات وصلح عليه أمر الدنيا والآخرة أن ينزل بي سخطك أو يحل علي غضبك، لك العتبى حتى ترضى، ولا حول ولا قوة إلا بالله العلي العظيم", 1], ["اللهم إنا نجعلك في نحورهم ونعوذ بك من شرورهم", 3]];
 sets[FREE]=["سُبْحَانَ اللَّهِ","الْحَمْدُ لِلَّهِ","لَا إِلَٰهَ إِلَّا اللَّهُ","اللَّهُ أَكْبَرُ","أَسْتَغْفِرُ اللَّهَ","لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ","اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ"].map(x=>[x,Infinity]);
 const localDayKey=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const day=localDayKey();
@@ -329,12 +150,15 @@ c.onclick=()=>{sel=i;upd()};
 return c}));
 upd();
 }
-const styles={digital:"السبحة الإلكترونية",beads:"السبحة العادية",ring:"الخاتم الإلكتروني"};
+const styles={digital:"الإلكترونية",ring:"الخاتم",beads:"العادية"};
+const ART={digital:"<svg viewBox=\"0 0 200 250\" aria-hidden=\"true\"><defs><linearGradient id=\"au\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff3b8\"/><stop offset=\".35\" stop-color=\"#e0ad3a\"/><stop offset=\".65\" stop-color=\"#8a5c0c\"/><stop offset=\"1\" stop-color=\"#f3cf6a\"/></linearGradient><linearGradient id=\"bk\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#55575c\"/><stop offset=\".4\" stop-color=\"#17181b\"/><stop offset=\"1\" stop-color=\"#000\"/></linearGradient><radialGradient id=\"bd\" cx=\".33\" cy=\".28\" r=\".75\"><stop offset=\"0\" stop-color=\"#d9dde2\"/><stop offset=\".18\" stop-color=\"#4a4d54\"/><stop offset=\"1\" stop-color=\"#030304\"/></radialGradient><radialGradient id=\"lit\" cx=\".35\" cy=\".3\" r=\".75\"><stop offset=\"0\" stop-color=\"#fffbe0\"/><stop offset=\".5\" stop-color=\"#ffc21f\"/><stop offset=\"1\" stop-color=\"#9a6200\"/></radialGradient></defs><circle cx=\"100\" cy=\"17\" r=\"13\" fill=\"none\" stroke=\"url(#bk)\" stroke-width=\"8\"/><path d=\"M100 26C160 26 186 45 184 95C183 135 162 150 160 188C158 230 135 246 100 246S42 230 40 188C38 150 17 135 16 95C14 45 40 26 100 26Z\" fill=\"url(#bk)\" stroke=\"url(#au)\" stroke-width=\"5\"/><rect x=\"37\" y=\"45\" width=\"126\" height=\"112\" rx=\"22\" fill=\"#050506\" stroke=\"url(#au)\" stroke-width=\"4\"/><rect x=\"47\" y=\"55\" width=\"106\" height=\"92\" rx=\"12\" fill=\"#c6d6ae\"/><circle cx=\"100\" cy=\"197\" r=\"34\" fill=\"#000\"/><circle class=\"push\" cx=\"100\" cy=\"195\" r=\"28\" fill=\"url(#au)\" stroke=\"#fff3b8\" stroke-width=\"1.5\"/><text id=\"num\" x=\"100\" y=\"109\" text-anchor=\"middle\" font-size=\"52\" font-weight=\"700\" fill=\"#101b0c\"></text><text id=\"of\" x=\"100\" y=\"136\" text-anchor=\"middle\" direction=\"rtl\" font-size=\"17\" font-weight=\"700\" fill=\"#101b0c\"></text></svg>",ring:"<svg viewBox=\"0 0 200 250\" aria-hidden=\"true\"><defs><linearGradient id=\"au\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff3b8\"/><stop offset=\".35\" stop-color=\"#e0ad3a\"/><stop offset=\".65\" stop-color=\"#8a5c0c\"/><stop offset=\"1\" stop-color=\"#f3cf6a\"/></linearGradient><linearGradient id=\"bk\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#55575c\"/><stop offset=\".4\" stop-color=\"#17181b\"/><stop offset=\"1\" stop-color=\"#000\"/></linearGradient><radialGradient id=\"bd\" cx=\".33\" cy=\".28\" r=\".75\"><stop offset=\"0\" stop-color=\"#d9dde2\"/><stop offset=\".18\" stop-color=\"#4a4d54\"/><stop offset=\"1\" stop-color=\"#030304\"/></radialGradient><radialGradient id=\"lit\" cx=\".35\" cy=\".3\" r=\".75\"><stop offset=\"0\" stop-color=\"#fffbe0\"/><stop offset=\".5\" stop-color=\"#ffc21f\"/><stop offset=\"1\" stop-color=\"#9a6200\"/></radialGradient></defs><ellipse cx=\"100\" cy=\"232\" rx=\"62\" ry=\"8\" fill=\"#000\" opacity=\".45\"/><path fill-rule=\"evenodd\" d=\"M30 70C8 110 12 190 55 215C85 232 125 232 150 212C192 180 192 110 170 70ZM100 125C130 125 148 145 146 168C144 195 122 208 100 208S56 195 54 168C52 145 70 125 100 125Z\" fill=\"url(#au)\" stroke=\"#6d4705\" stroke-width=\"2\"/><path d=\"M27 105l18 8-10 12 16 8-12 14 14 10M173 105l-18 8 10 12-16 8 12 14-14 10\" fill=\"none\" stroke=\"#4a3003\" stroke-width=\"5\" stroke-linejoin=\"round\"/><rect x=\"34\" y=\"24\" width=\"132\" height=\"108\" rx=\"38\" fill=\"url(#au)\" stroke=\"#fff0ae\" stroke-width=\"2\"/><rect x=\"47\" y=\"35\" width=\"106\" height=\"86\" rx=\"28\" fill=\"url(#bk)\" stroke=\"#6d4705\" stroke-width=\"3\"/><text id=\"num\" x=\"100\" y=\"87\" text-anchor=\"middle\" font-size=\"52\" font-weight=\"700\" fill=\"#fff\"></text><text id=\"of\" x=\"100\" y=\"111\" text-anchor=\"middle\" direction=\"rtl\" font-size=\"17\" font-weight=\"700\" fill=\"#fff\"></text></svg>",beads:"<svg viewBox=\"0 0 200 250\" aria-hidden=\"true\"><defs><linearGradient id=\"au\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff3b8\"/><stop offset=\".35\" stop-color=\"#e0ad3a\"/><stop offset=\".65\" stop-color=\"#8a5c0c\"/><stop offset=\"1\" stop-color=\"#f3cf6a\"/></linearGradient><linearGradient id=\"bk\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#55575c\"/><stop offset=\".4\" stop-color=\"#17181b\"/><stop offset=\"1\" stop-color=\"#000\"/></linearGradient><radialGradient id=\"bd\" cx=\".33\" cy=\".28\" r=\".75\"><stop offset=\"0\" stop-color=\"#d9dde2\"/><stop offset=\".18\" stop-color=\"#4a4d54\"/><stop offset=\"1\" stop-color=\"#030304\"/></radialGradient><radialGradient id=\"lit\" cx=\".35\" cy=\".3\" r=\".75\"><stop offset=\"0\" stop-color=\"#fffbe0\"/><stop offset=\".5\" stop-color=\"#ffc21f\"/><stop offset=\"1\" stop-color=\"#9a6200\"/></radialGradient></defs><circle cx=\"100.0\" cy=\"16.0\" r=\"15\" fill=\"url(#bd)\" class=\"b\"/><circle cx=\"128.9\" cy=\"21.4\" r=\"15\" fill=\"url(#bd)\" class=\"b\"/><circle cx=\"153.9\" cy=\"36.9\" r=\"15\" fill=\"url(#bd)\" class=\"b\"/><circle cx=\"171.6\" cy=\"60.3\" r=\"15\" fill=\"url(#bd)\" class=\"b\"/><circle cx=\"179.7\" cy=\"88.6\" r=\"15\" fill=\"url(#bd)\" class=\"b\"/><circle cx=\"176.9\" cy=\"117.9\" r=\"15\" fill=\"url(#bd)\" class=\"b\"/><circle cx=\"163.8\" cy=\"144.2\" r=\"15\" fill=\"url(#bd)\" class=\"b\"/><circle cx=\"142.1\" cy=\"164.0\" r=\"15\" fill=\"url(#bd)\" class=\"b\"/><circle cx=\"114.7\" cy=\"174.6\" r=\"15\" fill=\"url(#bd)\" class=\"b\"/><circle cx=\"85.3\" cy=\"174.6\" r=\"15\" fill=\"url(#bd)\" class=\"b\"/><circle cx=\"57.9\" cy=\"164.0\" r=\"15\" fill=\"url(#bd)\" class=\"b\"/><circle cx=\"36.2\" cy=\"144.2\" r=\"15\" fill=\"url(#bd)\" class=\"b\"/><circle cx=\"23.1\" cy=\"117.9\" r=\"15\" fill=\"url(#bd)\" class=\"b\"/><circle cx=\"20.3\" cy=\"88.6\" r=\"15\" fill=\"url(#bd)\" class=\"b\"/><circle cx=\"28.4\" cy=\"60.3\" r=\"15\" fill=\"url(#bd)\" class=\"b\"/><circle cx=\"46.1\" cy=\"36.9\" r=\"15\" fill=\"url(#bd)\" class=\"b\"/><circle cx=\"71.1\" cy=\"21.4\" r=\"15\" fill=\"url(#bd)\" class=\"b\"/><circle cx=\"114.7\" cy=\"17.4\" r=\"4\" fill=\"url(#au)\"/><circle cx=\"142.1\" cy=\"28.0\" r=\"4\" fill=\"url(#au)\"/><circle cx=\"163.8\" cy=\"47.8\" r=\"4\" fill=\"url(#au)\"/><circle cx=\"176.9\" cy=\"74.1\" r=\"4\" fill=\"url(#au)\"/><circle cx=\"179.7\" cy=\"103.4\" r=\"4\" fill=\"url(#au)\"/><circle cx=\"171.6\" cy=\"131.7\" r=\"4\" fill=\"url(#au)\"/><circle cx=\"153.9\" cy=\"155.1\" r=\"4\" fill=\"url(#au)\"/><circle cx=\"128.9\" cy=\"170.6\" r=\"4\" fill=\"url(#au)\"/><circle cx=\"100.0\" cy=\"176.0\" r=\"4\" fill=\"url(#au)\"/><circle cx=\"71.1\" cy=\"170.6\" r=\"4\" fill=\"url(#au)\"/><circle cx=\"46.1\" cy=\"155.1\" r=\"4\" fill=\"url(#au)\"/><circle cx=\"28.4\" cy=\"131.7\" r=\"4\" fill=\"url(#au)\"/><circle cx=\"20.3\" cy=\"103.4\" r=\"4\" fill=\"url(#au)\"/><circle cx=\"23.1\" cy=\"74.1\" r=\"4\" fill=\"url(#au)\"/><circle cx=\"36.2\" cy=\"47.8\" r=\"4\" fill=\"url(#au)\"/><circle cx=\"57.9\" cy=\"28.0\" r=\"4\" fill=\"url(#au)\"/><circle cx=\"85.3\" cy=\"17.4\" r=\"4\" fill=\"url(#au)\"/><path d=\"M100 207Q91.0 225 82 248\" stroke=\"#0a0a0c\" stroke-width=\"3\" fill=\"none\"/><path d=\"M100 207Q93.0 225 86 248\" stroke=\"#0a0a0c\" stroke-width=\"3\" fill=\"none\"/><path d=\"M100 207Q95.0 225 90 248\" stroke=\"#0a0a0c\" stroke-width=\"3\" fill=\"none\"/><path d=\"M100 207Q97.0 225 94 248\" stroke=\"#0a0a0c\" stroke-width=\"3\" fill=\"none\"/><path d=\"M100 207Q99.0 225 98 248\" stroke=\"#0a0a0c\" stroke-width=\"3\" fill=\"none\"/><path d=\"M100 207Q101.0 225 102 248\" stroke=\"#0a0a0c\" stroke-width=\"3\" fill=\"none\"/><path d=\"M100 207Q103.0 225 106 248\" stroke=\"#0a0a0c\" stroke-width=\"3\" fill=\"none\"/><path d=\"M100 207Q105.0 225 110 248\" stroke=\"#0a0a0c\" stroke-width=\"3\" fill=\"none\"/><path d=\"M100 207Q107.0 225 114 248\" stroke=\"#0a0a0c\" stroke-width=\"3\" fill=\"none\"/><path d=\"M100 207Q109.0 225 118 248\" stroke=\"#0a0a0c\" stroke-width=\"3\" fill=\"none\"/><rect x=\"91\" y=\"188\" width=\"18\" height=\"22\" rx=\"5\" fill=\"url(#au)\"/><text id=\"num\" x=\"100\" y=\"106\" text-anchor=\"middle\" font-size=\"52\" font-weight=\"700\" fill=\"#f2c95c\"></text><text id=\"of\" x=\"100\" y=\"132\" text-anchor=\"middle\" direction=\"rtl\" font-size=\"17\" font-weight=\"700\" fill=\"#f2c95c\"></text></svg>"};
+function art(){const st=styles[s.st]?s.st:"digital",t=$("tap");if(t.dataset.st!==st){t.dataset.st=st;t.innerHTML=ART[st]}document.querySelectorAll("#types button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.st===st));return st}
 let sel=0,hist=[],ac;
-for(let k=0;k<33;k++){const d=document.createElement("i"),a=k/33*2*Math.PI;d.style.left=65+58*Math.sin(a)+"px";d.style.top=65-58*Math.cos(a)+"px";$("tap").append(d)}
 const goal=()=>s.t||33;
 const counts=t=>t===FREE?(s.free||(s.free=[])):(s.n[t]||(s.n[t]=[]));
 function upd(){
+art();
+$("tnote").hidden=cur!=="التحصين";
 if(sel>=sets[cur].length)sel=0;
 if(!sets[cur].length){$("list").textContent="لسه مفيش أذكار هنا. افتح القائمة واضغط ＋ أذكاري.";$("num").textContent=0;$("of").textContent="";$("tap").className=styles[s.st]?s.st:"digital";$("style").textContent=styles[$("tap").className];$("p").max=1;$("p").value=0;$("tap").querySelectorAll("i").forEach(d=>d.style.display="none");return}
 const items=sets[cur],n=counts(cur),free=cur===FREE,v=n[sel]||0,max=free?goal():items[sel][1];
@@ -343,11 +167,9 @@ const part=v&&v%max===0?max:v%max;
 $("p").max=free?max:items.length;$("p").value=free?part:items.filter((x,i)=>(n[i]||0)>=x[1]).length;
 const st=styles[s.st]?s.st:"digital";
 $("tap").className=st;$("style").textContent=styles[st];
-$("num").textContent=v;$("of").textContent=free?"هدف "+max+" · "+Math.floor(v/max):"من "+max;
-$("num").parentNode.style.setProperty("--a",part/max*360+"deg");
-$("num").style.marginTop=st==="digital"?"0":"30px";
-const lit=v?((v-1)%33):-1;
-$("tap").querySelectorAll("i").forEach((d,k)=>{d.style.display=st==="beads"?"":"none";d.classList.toggle("on",k===lit)});
+$("num").textContent=v;$("of").textContent=free?"هدف "+max+(v>=max?" · دورة "+Math.floor(v/max):""):"من "+max;
+$("num").style.fontSize=String(v).length>3?"34px":"";
+const bs=$("tap").querySelectorAll(".b");bs.forEach((d,k)=>d.setAttribute("fill",k===v%17?"url(#lit)":"url(#bd)"));
 $("snd").value=s.mute?"off":SND[s.k]?s.k:"wood";
 document.querySelectorAll("#targets button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.t===goal()));
 }
@@ -389,6 +211,8 @@ const count=$("tap").onclick;
 $("tap").onclick=e=>{if(moved){moved=false;return}start();count(e)};
 $("list").addEventListener("click",e=>{if(e.target.closest(".d"))start()});
 $("menu").onclick=()=>{focusMode(false);scrollTo(0,0)};
+document.querySelectorAll("#types button").forEach(b=>b.onclick=()=>{s.st=b.dataset.st;save();upd()});
+$("reset2").onclick=()=>$("reset").onclick();
 $("undo").onclick=()=>{const h=hist.pop();if(!h)return;const[t,i]=h,n=counts(t);if(!n[i])return;n[i]--;save();if(cur!==t){cur=t;sel=i;draw()}else{sel=i;upd()}};
 $("snd").onchange=e=>{const v=e.target.value;s.mute=v==="off";if(!s.mute)s.k=v;save();upd();click()};
 $("style").onclick=()=>{const k=Object.keys(styles);s.st=k[(k.indexOf(s.st||"digital")+1)%3];save();upd()};
@@ -411,15 +235,28 @@ $("customItems").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(con
 }
 $("myBtn").onclick=()=>{renderMy();openD("manageDlg")};$("closeManage").onclick=()=>closeD("manageDlg");
 $("saveCustom").onclick=()=>{let text=$("customText").value.trim();if(!text)return alert("اكتب نص الذكر.");let item={title:$("customTitle").value.trim(),text,count:Math.max(1,Math.floor(+$("customCount").value||1))};let i=$("saveCustom").dataset.edit;if(i!==undefined){s.customAdhkar[+i]=item;delete $("saveCustom").dataset.edit}else s.customAdhkar.push(item);$("customTitle").value=$("customText").value="";$("customCount").value=33;save();renderMy();draw()};
-$("libraryBtn").onclick=()=>{$("libraryItems").innerHTML=verifiedLibrary.map((x,i)=>`<div class="entry"><div>${esc(x.text)}</div><small>التكرار: ${x.count}<br>${esc(x.source)}</small><button data-add="${i}">إضافة إلى أذكاري</button></div>`).join("");$("libraryItems").querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{let x=verifiedLibrary[+b.dataset.add];s.customAdhkar.push({title:"من مكتبة الأذكار",text:x.text,count:x.count});save();alert("تمت الإضافة إلى أذكاري")});openD("libraryDlg")};$("closeLibrary").onclick=()=>closeD("libraryDlg");
+verifiedLibrary.forEach(x=>x.cat=x.cat||"مختارات");
+verifiedLibrary.push(...[{"cat": "رؤية النبي ﷺ", "text": "اللهم ارزقني رؤيا صالحة صادقة نافعة، واجعلها بشرى خير وطمأنينة.", "count": 1, "source": "دعاء عام؛ لا توجد صيغة ثابتة تضمن رؤية النبي ﷺ."}, {"cat": "رؤية النبي ﷺ", "text": "اللهم إني أسألك حبك، وحب من يحبك، وحب عمل يقربني إلى حبك.", "count": 1, "source": "الترمذي؛ حديث حسن."}, {"cat": "رؤية النبي ﷺ", "text": "اللهم ارزقني صدق المحبة لنبيك ﷺ وكمال الاقتداء به ظاهراً وباطناً.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "رؤية النبي ﷺ", "text": "اللهم إن كان في رؤيا نبيك ﷺ خير لي في ديني ودنياي، فارزقني إياها بفضلك من غير فتنة ولا غرور.", "count": 1, "source": "دعاء عام، ليس حديثاً ولا وعداً بتحقق الرؤيا."}, {"cat": "رؤية النبي ﷺ", "text": "اللهم اجعل قلبي عامراً بذكرك ولساني رطباً بالصلاة والسلام على نبيك.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "رؤية النبي ﷺ", "text": "اللهم ارزقني رؤية نبيك محمد ﷺ في المنام رؤية صادقة طيبة.", "count": 1, "source": "دعاء جائز بصياغة شخصية؛ ليس حديثاً ولا ورداً مخصوصاً."}, {"cat": "رؤية النبي ﷺ", "text": "اللهم ارزقني صدق المحبة والشوق إلى لقاء نبيك ﷺ.", "count": 1, "source": "دعاء عام؛ ليس حديثاً."}, {"cat": "رؤية النبي ﷺ", "text": "اللهم ارزقني رؤية نبيك محمد ﷺ في منامي، رؤية صادقة طيبة، واجعلها خيراً لي.", "count": 1, "source": "دعاء عام، ولا توجد صيغة ثابتة تضمن رؤية النبي ﷺ في المنام."}, {"cat": "رؤية النبي ﷺ", "text": "اللهم إني أسألك حبك وحب نبيك محمد ﷺ، وحسن اتباعه، والشوق إلى لقائه.", "count": 1, "source": "دعاء عام، وليس حديثاً نبوياً."}, {"cat": "رؤية النبي ﷺ", "text": "اللهم إني أسألك رؤيا صالحة صادقة، وبشرى من عندك، وراحة لقلبي.", "count": 1, "source": "دعاء عام، وليس حديثاً نبوياً."}, {"cat": "تفريج الهم والكرب", "text": "لا إله إلا أنت سبحانك إني كنت من الظالمين.", "count": 1, "source": "القرآن: الأنبياء 87."}, {"cat": "تفريج الهم والكرب", "text": "اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والبخل والجبن، وضَلَع الدَّين وغلبة الرجال.", "count": 1, "source": "صحيح البخاري."}, {"cat": "تفريج الهم والكرب", "text": "يا حي يا قيوم، برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين.", "count": 1, "source": "أبو داود والنسائي في الكبرى؛ حسنه بعض أهل العلم."}, {"cat": "تفريج الهم والكرب", "text": "اللهم رحمتك أرجو، فلا تكلني إلى نفسي طرفة عين، وأصلح لي شأني كله، لا إله إلا أنت.", "count": 1, "source": "أبو داود؛ حديث حسن."}, {"cat": "تفريج الهم والكرب", "text": "اللهم اكشف كربي، ويسّر أمري، واجعل لي من كل ضيق مخرجاً ومن كل هم فرجاً.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "الرزق وقضاء الدين", "text": "رب إني لما أنزلت إلي من خير فقير.", "count": 1, "source": "القرآن: القصص 24."}, {"cat": "الرزق وقضاء الدين", "text": "اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمن سواك.", "count": 1, "source": "الترمذي؛ حسن غريب."}, {"cat": "الرزق وقضاء الدين", "text": "اللهم إني أسألك الهدى والتقى والعفاف والغنى.", "count": 1, "source": "صحيح مسلم."}, {"cat": "الرزق وقضاء الدين", "text": "اللهم إني أسألك رزقاً طيباً، وعلماً نافعاً، وعملاً متقبلاً.", "count": 1, "source": "ابن ماجه وأحمد؛ ورد في دعاء بعد الفجر."}, {"cat": "الرزق وقضاء الدين", "text": "اللهم ارزقني رزقاً حلالاً طيباً واسعاً، وبارك لي فيما أعطيتني.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "الحفظ من الحسد والشر", "text": "أعوذ بكلمات الله التامات من شر ما خلق.", "count": 1, "source": "صحيح مسلم."}, {"cat": "الحفظ من الحسد والشر", "text": "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.", "count": 3, "source": "أبو داود والترمذي؛ يقال ثلاثاً صباحاً ومساءً."}, {"cat": "الحفظ من الحسد والشر", "text": "أعيذكما بكلمات الله التامة، من كل شيطان وهامة، ومن كل عين لامة.", "count": 1, "source": "صحيح البخاري؛ من دعاء النبي ﷺ للحسن والحسين."}, {"cat": "الحفظ من الحسد والشر", "text": "حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم.", "count": 1, "source": "القرآن: التوبة 129."}, {"cat": "الحفظ من الحسد والشر", "text": "اللهم احفظني وأهلي من كل سوء، واصرف عنا شر ما نعلم وما لا نعلم.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "السكينة وراحة القلب", "text": "رب اشرح لي صدري ويسر لي أمري.", "count": 1, "source": "القرآن: طه 25-26."}, {"cat": "السكينة وراحة القلب", "text": "اللهم إني أسألك العفو والعافية في الدنيا والآخرة.", "count": 1, "source": "أبو داود والترمذي؛ صحيح."}, {"cat": "السكينة وراحة القلب", "text": "لا حول ولا قوة إلا بالله.", "count": 1, "source": "متفق عليه؛ كنز من كنوز الجنة."}, {"cat": "السكينة وراحة القلب", "text": "اللهم إني أعوذ بك من منكرات الأخلاق والأعمال والأهواء.", "count": 1, "source": "الترمذي؛ حديث حسن."}, {"cat": "السكينة وراحة القلب", "text": "اللهم أنزل على قلبي سكينتك، واملأ صدري طمأنينة ورضاً.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "التوبة والاستغفار", "text": "ربنا ظلمنا أنفسنا وإن لم تغفر لنا وترحمنا لنكونن من الخاسرين.", "count": 1, "source": "القرآن: الأعراف 23."}, {"cat": "التوبة والاستغفار", "text": "اللهم إنك عفو تحب العفو فاعف عني.", "count": 1, "source": "الترمذي؛ صحيح."}, {"cat": "التوبة والاستغفار", "text": "رب اغفر لي وتب علي إنك أنت التواب الرحيم.", "count": 1, "source": "أبو داود والترمذي؛ ورد أن النبي ﷺ كان يكثر منه."}, {"cat": "التوبة والاستغفار", "text": "أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه.", "count": 1, "source": "أبو داود والترمذي؛ ورد في فضله حديث."}, {"cat": "التوبة والاستغفار", "text": "اللهم طهّر قلبي من الذنوب، وأعنّي على التوبة الصادقة.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "الشكر والحمد", "text": "رب أوزعني أن أشكر نعمتك التي أنعمت علي وعلى والديّ وأن أعمل صالحاً ترضاه.", "count": 1, "source": "القرآن: النمل 19."}, {"cat": "الشكر والحمد", "text": "اللهم أعني على ذكرك وشكرك وحسن عبادتك.", "count": 1, "source": "أبو داود والنسائي؛ صحيح."}, {"cat": "الشكر والحمد", "text": "ربنا لك الحمد حمداً كثيراً طيباً مباركاً فيه.", "count": 1, "source": "صحيح البخاري."}, {"cat": "الشكر والحمد", "text": "اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.", "count": 1, "source": "أبو داود؛ ورد في أذكار الصباح."}, {"cat": "الشكر والحمد", "text": "اللهم اجعلني شاكراً لنعمك، ذاكراً لفضلك، حسن استعمال ما رزقتني.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "الثبات وحسن الخاتمة", "text": "يا مقلب القلوب ثبت قلبي على دينك.", "count": 1, "source": "الترمذي؛ حسن صحيح."}, {"cat": "الثبات وحسن الخاتمة", "text": "ربنا لا تزغ قلوبنا بعد إذ هديتنا وهب لنا من لدنك رحمة إنك أنت الوهاب.", "count": 1, "source": "القرآن: آل عمران 8."}, {"cat": "الثبات وحسن الخاتمة", "text": "اللهم إني أسألك الثبات في الأمر، والعزيمة على الرشد.", "count": 1, "source": "النسائي وأحمد؛ صحيح."}, {"cat": "الثبات وحسن الخاتمة", "text": "اللهم أحسن عاقبتنا في الأمور كلها، وأجرنا من خزي الدنيا وعذاب الآخرة.", "count": 1, "source": "أحمد؛ حسنه بعض أهل العلم."}, {"cat": "الثبات وحسن الخاتمة", "text": "اللهم اختم لي بخير، واجعل خير أيامي يوم ألقاك.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "المحبة والاتباع والصلاة على النبي ﷺ", "text": "اللهم صل وسلم وبارك على نبينا محمد وعلى آله وصحبه أجمعين.", "count": 1, "source": "صيغة صلاة مشروعة في معناها."}, {"cat": "المحبة والاتباع والصلاة على النبي ﷺ", "text": "اللهم ارزقني محبة نبيك ﷺ واتباع سنته والاقتداء بهديه.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "المحبة والاتباع والصلاة على النبي ﷺ", "text": "اللهم اجعل رسولك ﷺ أحب إليّ من نفسي وأهلي ومالي، وارزقني صدق الاتباع.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "المحبة والاتباع والصلاة على النبي ﷺ", "text": "اللهم أحيني على سنته، وتوفني على ملته، واحشرني في زمرته.", "count": 1, "source": "دعاء مأثور المعنى؛ لا ينسب بهذا اللفظ لحديث بعينه."}, {"cat": "المحبة والاتباع والصلاة على النبي ﷺ", "text": "اللهم صل على محمد وعلى آل محمد كما صليت على إبراهيم وعلى آل إبراهيم إنك حميد مجيد، وبارك على محمد وعلى آل محمد كما باركت على إبراهيم وعلى آل إبراهيم إنك حميد مجيد.", "count": 1, "source": "الصلاة الإبراهيمية؛ البخاري ومسلم."}, {"cat": "جامعة من القرآن والسنة", "text": "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.", "count": 1, "source": "القرآن: البقرة 201؛ متفق عليه أن هذا من أكثر دعائه ﷺ."}, {"cat": "جامعة من القرآن والسنة", "text": "اللهم إني أسألك الهدى والتقى والعفاف والغنى.", "count": 1, "source": "صحيح مسلم."}, {"cat": "جامعة من القرآن والسنة", "text": "اللهم أصلح لي ديني الذي هو عصمة أمري، وأصلح لي دنياي التي فيها معاشي، وأصلح لي آخرتي التي فيها معادي، واجعل الحياة زيادة لي في كل خير، واجعل الموت راحة لي من كل شر.", "count": 1, "source": "صحيح مسلم."}, {"cat": "جامعة من القرآن والسنة", "text": "اللهم إني أسألك من الخير كله عاجله وآجله، ما علمت منه وما لم أعلم، وأعوذ بك من الشر كله عاجله وآجله، ما علمت منه وما لم أعلم.", "count": 1, "source": "ابن ماجه وأحمد؛ من حديث عائشة."}, {"cat": "جامعة من القرآن والسنة", "text": "اللهم إني أسألك العفو والعافية والمعافاة الدائمة في ديني ودنياي وأهلي ومالي.", "count": 1, "source": "دعاء بألفاظ واردة في أحاديث العافية؛ تُراجع الروايات عند النشر."}, {"cat": "قبل النوم", "text": "باسمك اللهم أموت وأحيا.", "count": 1, "source": "صحيح البخاري."}, {"cat": "قبل النوم", "text": "اللهم أسلمت نفسي إليك، وفوضت أمري إليك، ووجهت وجهي إليك، وألجأت ظهري إليك، رغبة ورهبة إليك، لا ملجأ ولا منجا منك إلا إليك.", "count": 1, "source": "متفق عليه؛ من أذكار النوم."}, {"cat": "قبل النوم", "text": "اللهم قني عذابك يوم تبعث عبادك.", "count": 1, "source": "أبو داود والترمذي؛ يقال عند وضع اليد تحت الخد."}, {"cat": "قبل النوم", "text": "سبحان الله، والحمد لله، والله أكبر؛ ثلاثاً وثلاثين، وثلاثاً وثلاثين، وأربعاً وثلاثين.", "count": 1, "source": "متفق عليه؛ تسبيح فاطمة قبل النوم."}, {"cat": "قبل النوم", "text": "اللهم اجعل ليلتي سكينة، واغفر لي ما قدمت وما أخرت.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "الاستيقاظ من النوم", "text": "الحمد لله الذي أحيانا بعدما أماتنا وإليه النشور.", "count": 1, "source": "صحيح البخاري."}, {"cat": "الاستيقاظ من النوم", "text": "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، سبحان الله والحمد لله ولا إله إلا الله والله أكبر ولا حول ولا قوة إلا بالله.", "count": 1, "source": "صحيح البخاري؛ من قالها ثم دعا استجيب له."}, {"cat": "الاستيقاظ من النوم", "text": "الحمد لله الذي عافاني في جسدي، ورد علي روحي، وأذن لي بذكره.", "count": 1, "source": "الترمذي؛ يروى في أذكار الاستيقاظ."}, {"cat": "الاستيقاظ من النوم", "text": "رب اغفر لي وارحمني واهدني وارزقني.", "count": 1, "source": "صحيح مسلم؛ ورد في الدعاء بين السجدتين، وهو دعاء جامع."}, {"cat": "الاستيقاظ من النوم", "text": "اللهم اجعل يومي هذا خيراً وبركة، وأعنّي فيه على طاعتك.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "السفر والعودة", "text": "سبحان الذي سخر لنا هذا وما كنا له مقرنين وإنا إلى ربنا لمنقلبون.", "count": 1, "source": "القرآن: الزخرف 13-14؛ يقال عند ركوب الدابة أو المركوب."}, {"cat": "السفر والعودة", "text": "اللهم إنا نسألك في سفرنا هذا البر والتقوى، ومن العمل ما ترضى.", "count": 1, "source": "صحيح مسلم."}, {"cat": "السفر والعودة", "text": "اللهم هون علينا سفرنا هذا واطو عنا بعده.", "count": 1, "source": "صحيح مسلم."}, {"cat": "السفر والعودة", "text": "اللهم أنت الصاحب في السفر والخليفة في الأهل.", "count": 1, "source": "صحيح مسلم."}, {"cat": "السفر والعودة", "text": "آيبون تائبون عابدون لربنا حامدون.", "count": 1, "source": "متفق عليه؛ من ذكر الرجوع من السفر."}, {"cat": "الوالدين والأهل والذرية", "text": "رب اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب.", "count": 1, "source": "القرآن: إبراهيم 41."}, {"cat": "الوالدين والأهل والذرية", "text": "رب ارحمهما كما ربياني صغيراً.", "count": 1, "source": "القرآن: الإسراء 24."}, {"cat": "الوالدين والأهل والذرية", "text": "ربنا هب لنا من أزواجنا وذرياتنا قرة أعين واجعلنا للمتقين إماماً.", "count": 1, "source": "القرآن: الفرقان 74."}, {"cat": "الوالدين والأهل والذرية", "text": "رب اجعلني مقيم الصلاة ومن ذريتي ربنا وتقبل دعاء.", "count": 1, "source": "القرآن: إبراهيم 40."}, {"cat": "الوالدين والأهل والذرية", "text": "اللهم أصلح أهلي وذريتي، وألّف بين قلوبنا، واجعل بيتنا عامراً بالإيمان والرحمة.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "للمريض والشفاء", "text": "اللهم رب الناس، أذهب البأس، اشف أنت الشافي، لا شفاء إلا شفاؤك، شفاء لا يغادر سقماً.", "count": 1, "source": "متفق عليه."}, {"cat": "للمريض والشفاء", "text": "أسأل الله العظيم رب العرش العظيم أن يشفيك.", "count": 7, "source": "أبو داود والترمذي؛ يقال سبع مرات للمريض."}, {"cat": "للمريض والشفاء", "text": "لا بأس، طهور إن شاء الله.", "count": 1, "source": "صحيح البخاري؛ من دعاء النبي ﷺ للمريض."}, {"cat": "للمريض والشفاء", "text": "بسم الله أرقيك، من كل شيء يؤذيك، من شر كل نفس أو عين حاسد، الله يشفيك، بسم الله أرقيك.", "count": 1, "source": "صحيح مسلم."}, {"cat": "للمريض والشفاء", "text": "اللهم ألبس كل مريض ثوب الصحة والعافية، وخفف ألمه وارزقه الصبر.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "عند الخوف", "text": "حسبنا الله ونعم الوكيل.", "count": 1, "source": "القرآن: آل عمران 173؛ قالها إبراهيم عليه السلام وقالها المؤمنون."}, {"cat": "عند الخوف", "text": "لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم، لا إله إلا الله رب السماوات ورب الأرض ورب العرش الكريم.", "count": 1, "source": "متفق عليه؛ دعاء الكرب."}, {"cat": "عند الخوف", "text": "اللهم إنا نجعلك في نحورهم ونعوذ بك من شرورهم.", "count": 1, "source": "أبو داود؛ دعاء عند الخوف من قوم."}, {"cat": "عند الخوف", "text": "اللهم اكفنيهم بما شئت.", "count": 1, "source": "صحيح مسلم؛ من الدعاء عند الخوف من قوم."}, {"cat": "عند الخوف", "text": "اللهم أنزل على قلبي الأمن، وثبتني عند الخوف، واحفظني من كل مكروه.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "قضاء الحوائج وتيسير الأمور", "text": "ربنا آتنا من لدنك رحمة وهيئ لنا من أمرنا رشداً.", "count": 1, "source": "القرآن: الكهف 10."}, {"cat": "قضاء الحوائج وتيسير الأمور", "text": "رب اشرح لي صدري ويسر لي أمري.", "count": 1, "source": "القرآن: طه 25-26."}, {"cat": "قضاء الحوائج وتيسير الأمور", "text": "اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحزن إذا شئت سهلاً.", "count": 1, "source": "ابن حبان؛ صححه بعض أهل العلم."}, {"cat": "قضاء الحوائج وتيسير الأمور", "text": "اللهم إني أسألك موجبات رحمتك، وعزائم مغفرتك، والسلامة من كل إثم، والغنيمة من كل بر.", "count": 1, "source": "الحاكم؛ روي مرفوعاً وفي إسناده كلام."}, {"cat": "قضاء الحوائج وتيسير الأمور", "text": "اللهم يسّر لي الخير حيث كان، ثم رضّني به، واصرف عني ما لا خير لي فيه.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "الاستخارة وطلب الهداية", "text": "اللهم إني أستخيرك بعلمك، وأستقدرك بقدرتك، وأسألك من فضلك العظيم، فإنك تقدر ولا أقدر، وتعلم ولا أعلم، وأنت علام الغيوب.", "count": 1, "source": "صحيح البخاري؛ من دعاء صلاة الاستخارة."}, {"cat": "الاستخارة وطلب الهداية", "text": "اللهم إن كنت تعلم أن هذا الأمر خير لي في ديني ومعاشي وعاقبة أمري فاقدره لي ويسره لي ثم بارك لي فيه، وإن كنت تعلم أنه شر لي فاصرفه عني واصرفني عنه واقدر لي الخير حيث كان ثم أرضني به.", "count": 1, "source": "صحيح البخاري؛ تتمة دعاء الاستخارة مع تسمية الحاجة."}, {"cat": "الاستخارة وطلب الهداية", "text": "اهدنا الصراط المستقيم.", "count": 1, "source": "القرآن: الفاتحة 6."}, {"cat": "الاستخارة وطلب الهداية", "text": "ربنا أفرغ علينا صبراً وثبت أقدامنا.", "count": 1, "source": "القرآن: البقرة 250."}, {"cat": "الاستخارة وطلب الهداية", "text": "اللهم ألهمني رشدي، وقني شر نفسي، واختر لي ولا تخيرني.", "count": 1, "source": "ورد دعاء قريب في الترمذي؛ والعبارة الأخيرة دعاء عام."}, {"cat": "العفو وسلامة الصدر", "text": "ربنا اغفر لنا ولإخواننا الذين سبقونا بالإيمان ولا تجعل في قلوبنا غلاً للذين آمنوا ربنا إنك رؤوف رحيم.", "count": 1, "source": "القرآن: الحشر 10."}, {"cat": "العفو وسلامة الصدر", "text": "ربنا اغفر لنا ولإخواننا الذين سبقونا بالإيمان.", "count": 1, "source": "القرآن: الحشر 10؛ جزء من الآية."}, {"cat": "العفو وسلامة الصدر", "text": "اللهم اهدني لأحسن الأخلاق، لا يهدي لأحسنها إلا أنت، واصرف عني سيئها لا يصرف عني سيئها إلا أنت.", "count": 1, "source": "صحيح مسلم."}, {"cat": "العفو وسلامة الصدر", "text": "اللهم طهر قلبي من الحقد والحسد، وارزقني العفو عمن ظلمني.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "العفو وسلامة الصدر", "text": "اللهم اغفر للمؤمنين والمؤمنات، وأصلح ذات بينهم، وألّف بين قلوبهم.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "يوم الجمعة", "text": "اللهم صل وسلم على نبينا محمد.", "count": 1, "source": "صيغة صلاة مشروعة؛ الإكثار من الصلاة عليه يوم الجمعة ثابت في أحاديث."}, {"cat": "يوم الجمعة", "text": "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.", "count": 1, "source": "القرآن: البقرة 201؛ دعاء جامع."}, {"cat": "يوم الجمعة", "text": "اللهم إني أسألك العفو والعافية في الدنيا والآخرة.", "count": 1, "source": "أبو داود والترمذي."}, {"cat": "يوم الجمعة", "text": "اللهم اغفر لي وارحمني واهدني وعافني وارزقني.", "count": 1, "source": "صحيح مسلم؛ من جوامع الدعاء."}, {"cat": "يوم الجمعة", "text": "اللهم اجعل لي في هذه الساعة دعوة لا ترد، ورزقاً لا يعد، وباباً إلى الجنة لا يسد.", "count": 1, "source": "دعاء عام؛ لا يثبت تخصيصه بساعة الجمعة."}, {"cat": "عند نزول المطر", "text": "اللهم صيباً نافعاً.", "count": 1, "source": "صحيح البخاري."}, {"cat": "عند نزول المطر", "text": "مطرنا بفضل الله ورحمته.", "count": 1, "source": "متفق عليه؛ يقال بعد نزول المطر."}, {"cat": "عند نزول المطر", "text": "اللهم حوالينا ولا علينا، اللهم على الآكام والظراب وبطون الأودية ومنابت الشجر.", "count": 1, "source": "متفق عليه؛ عند المطر الضار أو كثرة المطر."}, {"cat": "عند نزول المطر", "text": "اللهم اجعله مطر رحمة وبركة، وانفع به البلاد والعباد.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "عند نزول المطر", "text": "اللهم اسق عبادك وبهائمك، وانشر رحمتك وأحي بلدك الميت.", "count": 1, "source": "أبو داود؛ ورد في دعاء الاستسقاء."}, {"cat": "عند الغضب", "text": "أعوذ بالله من الشيطان الرجيم.", "count": 1, "source": "متفق عليه؛ أرشد النبي ﷺ إليها عند الغضب."}, {"cat": "عند الغضب", "text": "اللهم اغفر لي ذنبي، وأذهب غيظ قلبي، وأجرني من الشيطان.", "count": 1, "source": "ورد في مسند أحمد بألفاظ؛ يحتاج اللفظ إلى مراجعة."}, {"cat": "عند الغضب", "text": "اللهم ارزقني الحلم والأناة، وجنبني الفحش وسوء الخلق.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "عند الغضب", "text": "اللهم أعني على كظم الغيظ، وحسن القول، وسلامة الصدر.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "الفرح والنجاح", "text": "الحمد لله الذي بنعمته تتم الصالحات.", "count": 1, "source": "ورد في الحديث عند رؤية ما يسر؛ ابن ماجه وغيره."}, {"cat": "الفرح والنجاح", "text": "ما شاء الله لا قوة إلا بالله.", "count": 1, "source": "القرآن: الكهف 39."}, {"cat": "الفرح والنجاح", "text": "اللهم لك الحمد حتى ترضى، ولك الحمد إذا رضيت، ولك الحمد بعد الرضا.", "count": 1, "source": "ورد في حديث؛ الترمذي وغيره، وفي طرقه كلام."}, {"cat": "الفرح والنجاح", "text": "رب أوزعني أن أشكر نعمتك التي أنعمت علي.", "count": 1, "source": "القرآن: النمل 19؛ جزء من الآية."}, {"cat": "الفرح والنجاح", "text": "اللهم اجعل نجاحي عوناً على طاعتك، ونعمتك سبباً للتواضع ونفع الناس.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "المصيبة والفقد والصبر", "text": "إنا لله وإنا إليه راجعون، اللهم أجرني في مصيبتي واخلف لي خيراً منها.", "count": 1, "source": "صحيح مسلم."}, {"cat": "المصيبة والفقد والصبر", "text": "اللهم اغفر لي وارحمني وألحقني بالرفيق الأعلى.", "count": 1, "source": "متفق عليه؛ من كلام النبي ﷺ في مرضه."}, {"cat": "المصيبة والفقد والصبر", "text": "ربنا أفرغ علينا صبراً وتوفنا مسلمين.", "count": 1, "source": "القرآن: الأعراف 126."}, {"cat": "المصيبة والفقد والصبر", "text": "اللهم إني أعوذ بك من جهد البلاء، ودرك الشقاء، وسوء القضاء، وشماتة الأعداء.", "count": 1, "source": "متفق عليه."}, {"cat": "المصيبة والفقد والصبر", "text": "اللهم اربط على قلبي، وارزقني الصبر والرضا، واجعل ما فقدت في ميزان حسناتي.", "count": 1, "source": "دعاء عام، ليس حديثاً."}, {"cat": "ختام اليوم ومحاسبة النفس", "text": "اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.", "count": 1, "source": "أبو داود والترمذي؛ من أذكار المساء."}, {"cat": "ختام اليوم ومحاسبة النفس", "text": "أمسينا وأمسى الملك لله والحمد لله، لا إله إلا الله وحده لا شريك له.", "count": 1, "source": "صحيح مسلم؛ ورد في أذكار المساء."}, {"cat": "ختام اليوم ومحاسبة النفس", "text": "اللهم ما أمسى بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.", "count": 1, "source": "أبو داود؛ من أذكار المساء."}, {"cat": "ختام اليوم ومحاسبة النفس", "text": "اللهم إني أسألك خير هذه الليلة فتحها ونصرها ونورها وبركتها وهداها، وأعوذ بك من شر ما فيها وشر ما بعدها.", "count": 1, "source": "أبو داود؛ روي في دعاء دخول الليل."}, {"cat": "ختام اليوم ومحاسبة النفس", "text": "اللهم اغفر لي ما أسررت وما أعلنت، وما أخطأت وما تعمدت، واجعل ختام يومي توبة ورضاً.", "count": 1, "source": "دعاء عام، ليس حديثاً."}]);
+let libCat="رؤية النبي ﷺ";
+const plain=t=>t.replace(/[\u064b-\u0652\u0670\u06d6-\u06ed]/g,"").replace(/[أإآ]/g,"ا");
+function renderLib(){
+const q=plain($("libQ").value.trim());
+$("libTabs").replaceChildren(...[...new Set(["رؤية النبي ﷺ",...verifiedLibrary.map(x=>x.cat)])].map(c=>{const b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",!q&&c===libCat);b.onclick=()=>{libCat=c;$("libQ").value="";renderLib()};return b}));
+const note=!q&&libCat==="رؤية النبي ﷺ"?"<p><small>لا توجد صيغة ثابتة تضمن رؤية النبي ﷺ في المنام.</small></p>":"";
+$("libraryItems").innerHTML=note+(verifiedLibrary.map((x,i)=>(q?plain(x.text).includes(q):x.cat===libCat)?`<div class="entry"><div>${esc(x.text)}</div><small>التكرار: ${x.count}<br>${esc(x.source)}</small><button data-add="${i}">إضافة إلى أذكاري</button></div>`:"").join("")||"<small>لا توجد نتائج.</small>");
+$("libraryItems").querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{const x=verifiedLibrary[+b.dataset.add];s.customAdhkar.push({title:"من مكتبة الأذكار",text:x.text,count:x.count});save();b.textContent="✓ اتضافت";b.disabled=true});
+}
+$("libQ").oninput=renderLib;
+$("libraryBtn").onclick=()=>{renderLib();openD("libraryDlg")};
+$("closeLibrary").onclick=()=>closeD("libraryDlg");
 $("historyBtn").onclick=()=>{let dates=Object.keys(s.history||{}).sort().reverse();let htmlFor=n=>dates.slice(0,n).map(d=>{let h=s.history[d],total=Object.values(h.counts||{}).flat().reduce((a,b)=>a+(+b||0),0)+(h.free||[]).reduce((a,b)=>a+(+b||0),0);return `<div class="entry"><b>${esc(d)}</b><div>إجمالي العدّات المسجلة: ${total}</div></div>`}).join("")||"<small>سيظهر السجل بعد الاستخدام.</small>";$("historyContent").innerHTML="<h3>آخر 7 أيام</h3>"+htmlFor(7)+"<h3>آخر 30 يوماً</h3>"+htmlFor(30);openD("historyDlg")};$("closeHistory").onclick=()=>closeD("historyDlg");
 $("backupBtn").onclick=()=>openD("backupDlg");$("closeBackup").onclick=()=>closeD("backupDlg");
 $("exportBackup").onclick=()=>{let blob=new Blob([JSON.stringify({app:"Azkar",schema:2,exportedAt:new Date().toISOString(),data:s},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="azkar-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $("importBackup").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(x.app!=="Azkar"||!x.data||!x.data.day||typeof x.data.n!=="object")throw 0;if(!confirm("سيتم استبدال البيانات الحالية. هل تريد المتابعة؟"))return;let old=localStorage.getItem("adhkar");if(old)localStorage.setItem("adhkar-before-restore-"+Date.now(),old);s=x.data;s.customAdhkar=Array.isArray(s.customAdhkar)?s.customAdhkar:[];s.history=s.history||{};save();alert("تمت الاستعادة");location.reload()}catch(_){alert("ملف النسخة الاحتياطية غير صالح.")}finally{e.target.value=""}};
 
-const VER="2.9";
+const VER="2.3";
 try{const old=localStorage.getItem("adhkar-ver");
-if(old!==VER&&(old||localStorage.getItem("adhkar")))note("تم التحديث للإصدار "+VER,"الجديد: أذكاري، مكتبة الأذكار، السجل، والنسخة الاحتياطية، ورسالة إتمام الورد بتتقفل بلمسة.");
+if(old!==VER&&(old||localStorage.getItem("adhkar")))note("تم التحديث للإصدار "+VER,"الجديد: ثلاث سبح بشكل واقعي: الإلكترونية، والخاتم، والعادية.");
 localStorage.setItem("adhkar-ver",VER)}catch(e){}
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
