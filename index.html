@@ -6,7 +6,7 @@
 <title>أذكار المسلم</title>
 <meta name="claude:search" content="تطبيق خفيف لأذكار المسلم: الصباح والمساء وبعد الصلاة والنوم. يضغط المستخدم على الذكر ليعدّ التكرار ويتابع تقدمه. Arabic adhkar counter app.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="logo-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-180-v3.png">
 <meta name="theme-color" content="#0c1d22">
 <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -117,7 +117,7 @@ main{padding-bottom:370px}
 <div class="tools"><progress id="p" value="0" aria-label="التقدم"></progress>
 <button id="minus" aria-label="تصغير الخط">أ−</button><button id="plus" aria-label="تكبير الخط">أ+</button><button id="reset">إعادة</button></div>
 <div id="targets" hidden><button data-t="33">33</button><button data-t="100">100</button><button data-t="1000">1000</button><input id="custom" type="number" min="1" inputmode="numeric" placeholder="عدد آخر" aria-label="هدف مخصص"></div>
-<small class="credit">نسألكم الدعاء 🤲 · الإصدار 2.8</small>
+<small class="credit">نسألكم الدعاء 🤲 · الإصدار 2.9</small>
 <div id="skins" role="group" aria-label="ألوان التطبيق">🎨<button data-skin="night"><i style="background:#0c1d22"></i>ليلي</button><button data-skin="mushaf"><i style="background:#f3ead6"></i>المصحف</button><button data-skin="blue"><i style="background:#15264a"></i>أزرق</button></div>
 </header>
 <div class="tools" id="extraTools"><button id="myBtn">＋ أذكاري</button><button id="libraryBtn">📚 مكتبة الأذكار</button><button id="historyBtn">📅 السجل</button><button id="backupBtn">💾 نسخة احتياطية</button></div>
@@ -315,9 +315,9 @@ $("backupBtn").onclick=()=>openD("backupDlg");$("closeBackup").onclick=()=>close
 $("exportBackup").onclick=()=>{let blob=new Blob([JSON.stringify({app:"Azkar",schema:2,exportedAt:new Date().toISOString(),data:s},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="azkar-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $("importBackup").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(x.app!=="Azkar"||!x.data||!x.data.day||typeof x.data.n!=="object")throw 0;if(!confirm("سيتم استبدال البيانات الحالية. هل تريد المتابعة؟"))return;let old=localStorage.getItem("adhkar");if(old)localStorage.setItem("adhkar-before-restore-"+Date.now(),old);s=x.data;s.customAdhkar=Array.isArray(s.customAdhkar)?s.customAdhkar:[];s.history=s.history||{};save();alert("تمت الاستعادة");location.reload()}catch(_){alert("ملف النسخة الاحتياطية غير صالح.")}finally{e.target.value=""}};
 
-const VER="2.8";
+const VER="2.9";
 try{const old=localStorage.getItem("adhkar-ver");
-if(old!==VER&&(old||localStorage.getItem("adhkar")))note("تم التحديث للإصدار "+VER,"الجديد: لوجو جديد للتطبيق.");
+if(old!==VER&&(old||localStorage.getItem("adhkar")))note("تم التحديث للإصدار "+VER,"الجديد: تحسين شكل أيقونة التطبيق على الشاشة الرئيسية.");
 localStorage.setItem("adhkar-ver",VER)}catch(e){}
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
