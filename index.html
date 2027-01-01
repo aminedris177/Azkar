@@ -104,9 +104,6 @@ main{padding-bottom:370px}
 #editDlg #ecancel{flex:1}
 .entry.saved{outline:3px solid var(--gold)}
 #editDlg [hidden]{display:none!important}
-html.eco,html.eco body{background:#000!important;overflow:hidden}
-html.eco header,html.eco main,html.eco #sb,html.eco #tnote,html.eco body::before{visibility:hidden}
-html.eco #tap{opacity:.6}
 #hashide{background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 14px}
 </style>
 </head>
@@ -120,7 +117,7 @@ html.eco #tap{opacity:.6}
 <div class="tools"><progress id="p" value="0" aria-label="التقدم"></progress>
 <button id="minus" aria-label="تصغير الخط">أ−</button><button id="plus" aria-label="تكبير الخط">أ+</button><button id="reset">إعادة</button></div>
 <div id="targets" hidden><button data-t="33">33</button><button data-t="100">100</button><button data-t="1000">1000</button><input id="custom" type="number" min="1" inputmode="numeric" placeholder="عدد آخر" aria-label="هدف مخصص"></div>
-<small class="credit">نسألكم الدعاء 🤲 · الإصدار 2.6</small>
+<small class="credit">نسألكم الدعاء 🤲 · الإصدار 2.7</small>
 <div id="skins" role="group" aria-label="ألوان التطبيق">🎨<button data-skin="night"><i style="background:#0c1d22"></i>ليلي</button><button data-skin="mushaf"><i style="background:#f3ead6"></i>المصحف</button><button data-skin="blue"><i style="background:#15264a"></i>أزرق</button></div>
 </header>
 <div class="tools" id="extraTools"><button id="myBtn">＋ أذكاري</button><button id="libraryBtn">📚 مكتبة الأذكار</button><button id="historyBtn">📅 السجل</button><button id="backupBtn">💾 نسخة احتياطية</button></div>
@@ -262,7 +259,7 @@ const hidden=()=>{try{return localStorage.getItem("adhkar-hidehas")==="1"}catch(
 const QURAN=new Set([kursi,...quls.map(x=>x[0])]);
 const worth=t=>QURAN.has(t)?10*(t.match(/[\u0621-\u063A\u0641-\u064A\u0671]/g)||[]).length:10;
 function add(v){s.has=s.has||{};s.has[day]=Math.max(0,(s.has[day]||0)+v);save()}
-const eco=on=>document.documentElement.classList.toggle("eco",on);
+function eco(on){const r=document.documentElement;r.classList.toggle("eco",on);let k="night";if(!on){try{k=localStorage.getItem("adhkar-skin")||"night"}catch(e){}}r.dataset.skin=k;document.querySelector('meta[name="theme-color"]').content=getComputedStyle(r).getPropertyValue("--bg").trim()}
 const tapBefore=$("tap").onclick;
 $("tap").onclick=e=>{const tab=cur,i=sel,before=counts(tab)[i]||0,item=sets[tab][i];tapBefore(e);
 if(!item||(counts(tab)[i]||0)<=before)return;add(worth(item[0]));
@@ -318,9 +315,9 @@ $("backupBtn").onclick=()=>openD("backupDlg");$("closeBackup").onclick=()=>close
 $("exportBackup").onclick=()=>{let blob=new Blob([JSON.stringify({app:"Azkar",schema:2,exportedAt:new Date().toISOString(),data:s},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="azkar-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $("importBackup").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(x.app!=="Azkar"||!x.data||!x.data.day||typeof x.data.n!=="object")throw 0;if(!confirm("سيتم استبدال البيانات الحالية. هل تريد المتابعة؟"))return;let old=localStorage.getItem("adhkar");if(old)localStorage.setItem("adhkar-before-restore-"+Date.now(),old);s=x.data;s.customAdhkar=Array.isArray(s.customAdhkar)?s.customAdhkar:[];s.history=s.history||{};save();alert("تمت الاستعادة");location.reload()}catch(_){alert("ملف النسخة الاحتياطية غير صالح.")}finally{e.target.value=""}};
 
-const VER="2.6";
+const VER="2.7";
 try{const old=localStorage.getItem("adhkar-ver");
-if(old!==VER&&(old||localStorage.getItem("adhkar")))note("تم التحديث للإصدار "+VER,"الجديد: وضع توفير البطارية في السبحة الحرة، وعداد تقديري للحسنات في السجل.");
+if(old!==VER&&(old||localStorage.getItem("adhkar")))note("تم التحديث للإصدار "+VER,"الجديد: السبحة الحرة بتقلب على الوضع الليلي مع العدد الكبير، وعداد تقديري للحسنات في السجل.");
 localStorage.setItem("adhkar-ver",VER)}catch(e){}
 const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
